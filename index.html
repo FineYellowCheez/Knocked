@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knocked</title>
+
+  <!-- Crisp geometric display & monospace fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-canvas: #121211;
+      --surface-card: #1a1a18;
+      --ink-primary: #f3f1ea;
+      --ink-muted: #9e9b91;
+      --border-hairline: rgba(243, 241, 234, 0.16);
+      --border-strong: rgba(243, 241, 234, 0.72);
+      --accent-spark: #f05d3b;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle analog paper grain overlay across the viewport */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       2. LAYOUT SHELL
+       ========================================================================== */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    /* ==========================================================================
+       3. TOP-LEFT BRAND HEADER & BOUNCING "O" ANIMATION
+       ========================================================================== */
+    .site-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 1.25rem;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: baseline;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: var(--ink-primary);
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.25rem 0;
+    }
+
+    /* The letter 'o' that jumps and bounces on hover */
+    .brand-mark .bounce-o {
+      display: inline-block;
+      transform-origin: center bottom;
+      will-change: transform;
+      color: var(--ink-primary);
+      transition: color 0.2s ease;
+    }
+
+    /* Subtle sympathetic physics for the neighboring letters */
+    .brand-mark .letter {
+      display: inline-block;
+      transform-origin: center bottom;
+      will-change: transform;
+    }
+
+    .brand-mark:hover .bounce-o,
+    .brand-mark:focus-visible .bounce-o,
+    .brand-mark.is-bouncing .bounce-o {
+      color: var(--accent-spark);
+      animation: knockBounce 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+
+    .brand-mark:hover .letter-k1,
+    .brand-mark:focus-visible .letter-k1,
+    .brand-mark.is-bouncing .letter-k1 {
+      animation: recoilLeftFar 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+
+    .brand-mark:hover .letter-n,
+    .brand-mark:focus-visible .letter-n,
+    .brand-mark.is-bouncing .letter-n {
+      animation: recoilLeftNear 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+
+    .brand-mark:hover .letter-c,
+    .brand-mark:focus-visible .letter-c,
+    .brand-mark.is-bouncing .letter-c {
+      animation: nudgeRightNear 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+
+    .brand-mark:hover .letter-k2,
+    .brand-mark:focus-visible .letter-k2,
+    .brand-mark.is-bouncing .letter-k2 {
+      animation: nudgeRightMid 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+
+    .brand-mark:hover .letter-e,
+    .brand-mark:focus-visible .letter-e,
+    .brand-mark.is-bouncing .letter-e {
+      animation: rippleNear 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+
+    .brand-mark:hover .letter-d,
+    .brand-mark:focus-visible .letter-d,
+    .brand-mark.is-bouncing .letter-d {
+      animation: rippleEnd 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+
+    /* Realistic multi-bounce decay with subtle squash and stretch */
+    @keyframes knockBounce {
+      0% {
+        transform: translateY(0) scale(1, 1);
+      }
+      8% {
+        /* Quick anticipation squash before jump */
+        transform: translateY(2px) scale(1.16, 0.84);
+      }
+      26% {
+        /* Peak of primary jump */
+        transform: translateY(-22px) scale(0.92, 1.1);
+      }
+      42% {
+        /* First impact squash */
+        transform: translateY(0) scale(1.14, 0.86);
+      }
+      56% {
+        /* Second smaller bounce */
+        transform: translateY(-10px) scale(0.96, 1.05);
+      }
+      70% {
+        /* Second impact */
+        transform: translateY(0) scale(1.07, 0.93);
+      }
+      82% {
+        /* Final tiny hop */
+        transform: translateY(-3.5px) scale(0.99, 1.02);
+      }
+      92% {
+        transform: translateY(0) scale(1.02, 0.98);
+      }
+      100% {
+        transform: translateY(0) scale(1, 1);
+      }
+    }
+
+    /* Subtle recoil left for 'K' and 'n' as 'o' launches and lands */
+    @keyframes recoilLeftFar {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      12% { transform: translate(-1.5px, 0) rotate(-2deg); }
+      42% { transform: translate(-2px, 0.8px) rotate(-2.5deg); }
+      70% { transform: translate(-0.8px, 0.3px) rotate(-1deg); }
+    }
+
+    @keyframes recoilLeftNear {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(-2.2px, 0.5px) rotate(-3.2deg); }
+      42% { transform: translate(-3px, 1.2px) rotate(-4deg); }
+      70% { transform: translate(-1.2px, 0.5px) rotate(-1.6deg); }
+    }
+
+    /* Gentle rightward nudge and dip for 'c' and 'k' when 'o' hits */
+    @keyframes nudgeRightNear {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(1.8px, 0.4px) rotate(2.5deg); }
+      43% { transform: translate(3px, 1.6px) rotate(4deg); }
+      71% { transform: translate(1.2px, 0.6px) rotate(1.6deg); }
+    }
+
+    @keyframes nudgeRightMid {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      14% { transform: translate(1.2px, 0) rotate(1.6deg); }
+      46% { transform: translate(2.2px, 1px) rotate(2.8deg); }
+      74% { transform: translate(0.9px, 0.4px) rotate(1.1deg); }
+    }
+
+    /* Tiny trailing ripple for 'e' and 'd' */
+    @keyframes rippleNear {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      49% { transform: translateY(-2.2px) rotate(2deg); }
+      77% { transform: translateY(-0.9px) rotate(0.8deg); }
+    }
+
+    @keyframes rippleEnd {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      53% { transform: translateY(-1.8px) rotate(2.4deg); }
+      80% { transform: translateY(-0.7px) rotate(0.9deg); }
+    }
+
+    .index-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       4. GAME LINK GRID & ANGLED BLURRED SCREENSHOT BUTTONS
+       ========================================================================== */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.15rem, 2.2vw, 1.75rem);
+      margin: auto 0;
+    }
+
+    @media (max-width: 980px) {
+      .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .game-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: clamp(205px, 24vw, 255px);
+      padding: clamp(1.25rem, 2.2vw, 1.7rem);
+      border-radius: 10px;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      text-decoration: none;
+      color: var(--ink-primary);
+      overflow: hidden;
+      isolation: isolate;
+      box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.75);
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.26s ease,
+        box-shadow 0.26s ease;
+    }
+
+    .game-tile:hover,
+    .game-tile:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 20px 38px -14px rgba(0, 0, 0, 0.9);
+      outline: none;
+    }
+
+    .game-tile:active {
+      transform: translateY(-1px) scale(0.992);
+    }
+
+    /*
+      Rotated & slightly blurred screenshot layer.
+      Scaled up (1.76x) so rotating -37deg to -44deg never leaves empty corners.
+    */
+    .tile-backdrop {
+      position: absolute;
+      inset: -38%;
+      width: 176%;
+      height: 176%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: -2;
+      filter: blur(4px) brightness(0.84) contrast(1.08);
+      transform: rotate(var(--tilt, -40deg)) scale(1.04);
+      transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.35s ease;
+    }
+
+    /* Individual card angles between 37 and 44 degrees to the left */
+    .tile-geosphere { --tilt: -38deg; }
+    .tile-pik       { --tilt: -41deg; }
+    .tile-ember     { --tilt: -37deg; }
+    .tile-inter     { --tilt: -43deg; }
+    .tile-puzl      { --tilt: -39deg; }
+    .tile-scrybl    { --tilt: -42deg; }
+    .tile-skilltree { --tilt: -39deg; }
+
+    /* Shift PIK screenshot framing so the 6-dot logo, PIK title, and version badge sit balanced in view */
+    .game-tile.tile-pik .tile-backdrop {
+      object-position: center 8%;
+      transform-origin: 48% 28%;
+      transform: translate(-5%, 3%) rotate(-41deg) scale(2.25);
+    }
+
+    .game-tile.tile-pik:hover .tile-backdrop,
+    .game-tile.tile-pik:focus-visible .tile-backdrop {
+      filter: blur(2.5px) brightness(0.95) contrast(1.1);
+      transform: translate(-5%, 3%) rotate(-38.5deg) scale(2.34);
+    }
+
+    /* Frame Puzl so the overlapping circles, Puzl wordmark, and top game cards sit cleanly in view */
+    .game-tile.tile-puzl .tile-backdrop {
+      object-position: center 14%;
+      transform-origin: 50% 34%;
+      transform: rotate(-39deg) scale(1.14);
+    }
+
+    .game-tile.tile-puzl:hover .tile-backdrop,
+    .game-tile.tile-puzl:focus-visible .tile-backdrop {
+      filter: blur(2.5px) brightness(0.94) contrast(1.08);
+      transform: rotate(-36.5deg) scale(1.19);
+    }
+
+    .game-tile:hover .tile-backdrop,
+    .game-tile:focus-visible .tile-backdrop {
+      filter: blur(2.5px) brightness(0.95) contrast(1.1);
+      transform: rotate(calc(var(--tilt, -40deg) + 2.5deg)) scale(1.09);
+    }
+
+    /* Vignette / scrim so crisp white game titles remain legible over any screenshot */
+    .tile-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(14, 14, 13, 0.24) 0%,
+          rgba(14, 14, 13, 0.48) 55%,
+          rgba(14, 14, 13, 0.86) 100%
+        );
+      transition: opacity 0.3s ease;
+    }
+
+    .game-tile:hover .tile-scrim {
+      opacity: 0.86;
+    }
+
+    /* Top row inside each button: index number & launch arrow */
+    .tile-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: rgba(243, 241, 234, 0.72);
+    }
+
+    .tile-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(18, 18, 17, 0.55);
+      border: 1px solid rgba(243, 241, 234, 0.2);
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .game-tile:hover .tile-arrow {
+      transform: translate(2px, -2px);
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+
+    /* Bottom row inside each button: unrotated, sharp game title */
+    .tile-title {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       5. FOOTER
+       ========================================================================== */
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* Toast message when clicking a placeholder link before URLs are added */
+    .notice-pill {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #1f1e1b;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 60;
+    }
+
+    .notice-pill.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Top-left corner brand logo with jumping/bouncing "o" -->
+    <header class="site-header">
+      <a href="#top" class="brand-mark" id="knockedLogo" aria-label="Knocked">
+        <span class="letter letter-k1" aria-hidden="true">K</span><span class="letter letter-n" aria-hidden="true">n</span><span class="bounce-o" aria-hidden="true">o</span><span class="letter letter-c" aria-hidden="true">c</span><span class="letter letter-k2" aria-hidden="true">k</span><span class="letter letter-e" aria-hidden="true">e</span><span class="letter letter-d" aria-hidden="true">d</span>
+      </a>
+      <span class="index-tag">Games / 07</span>
+    </header>
+
+    <!-- Main 7-button directory -->
+    <main class="games-grid" aria-label="Games Directory">
+
+      <!-- ====================================================================
+           GAME 1: GeoSphere
+           - Links directly to your GeoSphere GitHub Pages site
+           - Loads "image_1b0f69.jpg" when hosted in your repo, and renders a
+             detailed preview fallback matching your screenshot right now.
+           ==================================================================== -->
+      <a href="https://fineyellowcheez.github.io/GeoSphere/" target="_blank" rel="noopener noreferrer" class="game-tile tile-geosphere" data-game="GeoSphere">
+        <img
+          class="tile-backdrop"
+          src="image_1b0f69.jpg"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221000%22 height=%22680%22 viewBox=%220 0 1000 680%22%3E%3Cdefs%3E%3CradialGradient id=%22glow%22 cx=%2250%25%22 cy=%2250%25%22 r=%2245%25%22%3E%3Cstop offset=%2255%25%22 stop-color=%22%23102942%22 stop-opacity=%220.9%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%230d101c%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%221000%22 height=%22680%22 fill=%22%230d101c%22/%3E%3Ccircle cx=%22515%22 cy=%22340%22 r=%22295%22 fill=%22url(%23glow)%22/%3E%3C!-- Top UI pills --%3E%3Crect x=%2210%22 y=%2218%22 width=%2282%22 height=%2232%22 rx=%228%22 fill=%22%23141926%22 stroke=%22%23273045%22/%3E%3Crect x=%2216%22 y=%2224%22 width=%2248%22 height=%2220%22 rx=%225%22 fill=%22%2347391e%22/%3E%3Crect x=%22295%22 y=%2218%22 width=%22185%22 height=%2232%22 rx=%2214%22 fill=%22%23141926%22 stroke=%22%23273045%22/%3E%3Ccircle cx=%22312%22 cy=%2234%22 r=%225%22 fill=%22%23e6a82e%22/%3E%3Crect x=%22680%22 y=%2218%22 width=%22275%22 height=%2232%22 rx=%2214%22 fill=%22%23141926%22 stroke=%22%23273045%22/%3E%3Cline x1=%22690%22 y1=%2234%22 x2=%22945%22 y2=%2234%22 stroke=%22%23d9383a%22 stroke-width=%222.5%22/%3E%3C!-- Left sidebar --%3E%3Crect x=%22-8%22 y=%22120%22 width=%22104%22 height=%22430%22 rx=%2210%22 fill=%22%23111521%22 stroke=%22%234a3c22%22/%3E%3C!-- 3D Globe body --%3E%3Ccircle cx=%22515%22 cy=%22340%22 r=%22238%22 fill=%22%23131b26%22 stroke=%22%2321354d%22 stroke-width=%222%22/%3E%3C!-- Base dark landmasses --%3E%3Cpath d=%22M355,220 L435,205 L475,245 L535,260 L570,320 L535,435 L485,515 L445,505 L425,410 L355,375 L315,315 Z%22 fill=%22%23202936%22 stroke=%22%2348576b%22 stroke-width=%221%22/%3E%3Cpath d=%22M410,125 L515,105 L645,140 L710,235 L675,320 L575,295 L510,230 L415,195 Z%22 fill=%22%23202936%22 stroke=%22%2348576b%22 stroke-width=%221%22/%3E%3C!-- Highlighted countries from GeoSphere screenshot --%3E%3C!-- Sweden / Finland --%3E%3Cpath d=%22M450,122 L472,110 L466,146 L444,154 Z%22 fill=%22%234a86e8%22/%3E%3Cpath d=%22M482,106 L502,106 L502,144 L480,146 Z%22 fill=%22%23e04848%22/%3E%3C!-- Poland & Ukraine / Balkans --%3E%3Cpath d=%22M440,162 L466,160 L468,180 L442,182 Z%22 fill=%22%23df4448%22/%3E%3Cpath d=%22M456,192 L482,190 L484,210 L458,214 Z%22 fill=%22%233b7ddd%22/%3E%3Cpath d=%22M456,214 L478,214 L474,228 L454,226 Z%22 fill=%22%23e69d1e%22/%3E%3C!-- China (hot pink) --%3E%3Cpath d=%22M660,180 L715,205 L745,260 L725,305 L680,285 L655,245 Z%22 fill=%22%23df4598%22/%3E%3C!-- Pakistan / West India (cyan) --%3E%3Cpath d=%22M625,255 L665,245 L675,295 L655,320 L632,290 Z%22 fill=%22%2313b5c4%22/%3E%3C!-- Oman (pink) --%3E%3Cpath d=%22M608,312 L628,325 L616,358 L595,356 Z%22 fill=%22%23df4598%22/%3E%3C!-- Jordan (green) --%3E%3Cpath d=%22M502,272 L522,264 L520,282 L502,290 Z%22 fill=%22%2338a862%22/%3E%3C!-- West Africa (gold & cyan) --%3E%3Cpath d=%22M318,285 L335,280 L358,332 L322,348 L302,328 Z%22 fill=%22%23e29a19%22/%3E%3Cpath d=%22M358,308 L398,306 L408,342 L382,362 L346,350 Z%22 fill=%22%2311b0c2%22/%3E%3C!-- Sudan (large gold) --%3E%3Cpath d=%22M436,332 L498,334 L506,396 L450,404 L434,376 Z%22 fill=%22%23e29a19%22/%3E%3C!-- DRC (large red) --%3E%3Cpath d=%22M406,418 L468,424 L474,484 L436,488 L396,458 Z%22 fill=%22%23df4242%22/%3E%3C!-- Uganda / Kenya / Tanzania --%3E%3Cpath d=%22M472,428 L498,428 L496,456 L470,454 Z%22 fill=%22%23845ef7%22/%3E%3Cpath d=%22M498,422 L532,434 L528,468 L496,464 Z%22 fill=%22%23e29a19%22/%3E%3Cpath d=%22M472,462 L526,472 L524,506 L484,498 L468,482 Z%22 fill=%22%23df4598%22/%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>01</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">GeoSphere</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 2: PIK
+           - Links directly to your PIK GitHub Pages site
+           - Loads "image_1b68c7.png" when hosted in your repo, and renders a
+             detailed preview fallback with the exact 6-dot cluster shifted up.
+           ==================================================================== -->
+      <a href="https://fineyellowcheez.github.io/Pik/" target="_blank" rel="noopener noreferrer" class="game-tile tile-pik" data-game="PIK">
+        <img
+          class="tile-backdrop"
+          src="image_1b68c7.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22760%22 height=%22960%22 viewBox=%220 0 760 960%22%3E%3Crect width=%22760%22 height=%22960%22 fill=%22%23111111%22/%3E%3Cg transform=%22translate(0, -64)%22%3E%3C!-- Exact 6-dot cluster emblem --%3E%3Ccircle cx=%22380%22 cy=%22162%22 r=%2215%22 fill=%22%237f878d%22/%3E%3Ccircle cx=%22336%22 cy=%22192%22 r=%2215%22 fill=%22%23e0b334%22/%3E%3Ccircle cx=%22380%22 cy=%22202%22 r=%2215%22 fill=%22%23f97316%22/%3E%3Ccircle cx=%22424%22 cy=%22192%22 r=%2215%22 fill=%22%2343a047%22/%3E%3Ccircle cx=%22352%22 cy=%22240%22 r=%2215%22 fill=%22%238e24aa%22/%3E%3Ccircle cx=%22408%22 cy=%22240%22 r=%2215%22 fill=%22%231e88e5%22/%3E%3C!-- PIK bold white title --%3E%3Ctext x=%22380%22 y=%22396%22 text-anchor=%22middle%22 fill=%22%23f5f5f5%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%22122%22 letter-spacing=%22-2%22%3EPIK%3C/text%3E%3C!-- V0.6.4-BETA badge --%3E%3Crect x=%22284%22 y=%22422%22 width=%22192%22 height=%2238%22 rx=%2219%22 fill=%22%23191919%22 stroke=%22%232c2c2c%22 stroke-width=%221.5%22/%3E%3Ctext x=%22380%22 y=%22447%22 text-anchor=%22middle%22 fill=%22%238f98a3%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2218%22 letter-spacing=%221.5%22%3EV0.6.4-BETA%3C/text%3E%3C!-- Taglines & beta notice --%3E%3Ctext x=%22380%22 y=%22506%22 text-anchor=%22middle%22 fill=%22%23f0f0f0%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2226%22%3EA game of niche ball knowledge%3C/text%3E%3Ctext x=%22380%22 y=%22546%22 text-anchor=%22middle%22 fill=%22%238e96a0%22 font-family=%22sans-serif%22 font-weight=%22600%22 font-size=%2223%22%3ERarer answers stretch farther%3C/text%3E%3Ctext x=%22380%22 y=%22588%22 text-anchor=%22middle%22 fill=%22%23d9b526%22 font-family=%22sans-serif%22 font-weight=%22600%22 font-size=%2219%22%3EPIK is still in beta, so please keep that in mind while playing.%3C/text%3E%3C!-- Tilted white Solo button --%3E%3Cg transform=%22translate(380, 725) rotate(-3.5)%22%3E%3Crect x=%22-228%22 y=%22-42%22 width=%22456%22 height=%2284%22 rx=%2222%22 fill=%22%23eef2f6%22/%3E%3Cpolygon points=%22-38,-12 -38,12 -18,0%22 fill=%22none%22 stroke=%22%23111111%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2220%22 y=%228%22 text-anchor=%22middle%22 fill=%22%23111111%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2224%22%3ESolo%3C/text%3E%3C/g%3E%3C!-- Dark gold-outlined Multiplayer button --%3E%3Cg transform=%22translate(380, 840)%22%3E%3Crect x=%22-228%22 y=%22-42%22 width=%22456%22 height=%2284%22 rx=%2222%22 fill=%22%231a1916%22 stroke=%22%237a6624%22 stroke-width=%222%22/%3E%3Ccircle cx=%22-72%22 cy=%22-5%22 r=%226%22 fill=%22none%22 stroke=%22%23e6be36%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M-83,10 C-83,3 -61,3 -61,10%22 fill=%22none%22 stroke=%22%23e6be36%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3Ctext x=%2218%22 y=%228%22 text-anchor=%22middle%22 fill=%22%23e6be36%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2224%22%3EMultiplayer%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>02</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">PIK</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 3: Ember & Iron
+           - Links directly to your Ember & Iron GitHub Pages site
+           - Loads "image_1b7448.png" when hosted in your repo, and renders a
+             detailed preview fallback matching your engine telemetry screenshot.
+           ==================================================================== -->
+      <a href="https://fineyellowcheez.github.io/Ember-Iron/" target="_blank" rel="noopener noreferrer" class="game-tile tile-ember" data-game="Ember &amp; Iron">
+        <img
+          class="tile-backdrop"
+          src="image_1b7448.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221000%22 height=%22760%22 viewBox=%220 0 1000 760%22%3E%3Cdefs%3E%3CradialGradient id=%22cylLight%22 cx=%2250%25%22 cy=%2250%25%22 r=%2250%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23e6e9ef%22/%3E%3Cstop offset=%2275%25%22 stop-color=%22%23bfc5cf%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%239ca3af%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22cylDark%22 cx=%2250%25%22 cy=%2250%25%22 r=%2250%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%235c6370%22/%3E%3Cstop offset=%2270%25%22 stop-color=%22%23373d47%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%2323272f%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%221000%22 height=%22760%22 fill=%22%230e1116%22/%3E%3C!-- Top panel: 4 piston firing order rings --%3E%3Crect x=%2224%22 y=%2246%22 width=%22952%22 height=%22164%22 fill=%22%23141922%22/%3E%3C!-- 1 COMPRESS (yellow) --%3E%3Cg transform=%22translate(148, 126)%22%3E%3Ccircle r=%2260%22 fill=%22none%22 stroke=%22%23facc15%22 stroke-width=%224.5%22/%3E%3Ccircle r=%2252%22 fill=%22url(%23cylLight)%22/%3E%3Ccircle r=%2236%22 fill=%22none%22 stroke=%22%23555d69%22 stroke-width=%221.2%22/%3E%3Ccircle r=%2220%22 fill=%22none%22 stroke=%22%23555d69%22 stroke-width=%221.2%22/%3E%3Ctext y=%225%22 text-anchor=%22middle%22 fill=%22%23f3f4f6%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2214%22%3E1%3C/text%3E%3Ctext y=%2274%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-family=%22sans-serif%22 font-size=%2211%22%3ECOMPRESS%3C/text%3E%3C/g%3E%3C!-- 4 POWER (orange) --%3E%3Cg transform=%22translate(382, 126)%22%3E%3Ccircle r=%2260%22 fill=%22none%22 stroke=%22%23f97316%22 stroke-width=%224.5%22/%3E%3Ccircle r=%2240%22 fill=%22url(%23cylDark)%22/%3E%3Ccircle r=%2226%22 fill=%22none%22 stroke=%22%234b525e%22 stroke-width=%221.2%22/%3E%3Ctext y=%225%22 text-anchor=%22middle%22 fill=%22%23f3f4f6%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2214%22%3E4%3C/text%3E%3Ctext y=%2274%22 text-anchor=%22middle%22 fill=%22%23f97316%22 font-family=%22sans-serif%22 font-size=%2211%22%3EPOWER%3C/text%3E%3C/g%3E%3C!-- 2 INTAKE (blue) --%3E%3Cg transform=%22translate(618, 126)%22%3E%3Ccircle r=%2260%22 fill=%22none%22 stroke=%22%2338bdf8%22 stroke-width=%224.5%22/%3E%3Ccircle r=%2240%22 fill=%22url(%23cylDark)%22/%3E%3Ccircle r=%2226%22 fill=%22none%22 stroke=%22%234b525e%22 stroke-width=%221.2%22/%3E%3Ctext y=%225%22 text-anchor=%22middle%22 fill=%22%23f3f4f6%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2214%22%3E2%3C/text%3E%3Ctext y=%2274%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22sans-serif%22 font-size=%2211%22%3EINTAKE%3C/text%3E%3C/g%3E%3C!-- 3 EXHAUST (grey) --%3E%3Cg transform=%22translate(852, 126)%22%3E%3Ccircle r=%2260%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%224.5%22/%3E%3Ccircle r=%2252%22 fill=%22url(%23cylLight)%22/%3E%3Ccircle r=%2236%22 fill=%22none%22 stroke=%22%23555d69%22 stroke-width=%221.2%22/%3E%3Ccircle r=%2220%22 fill=%22none%22 stroke=%22%23555d69%22 stroke-width=%221.2%22/%3E%3Ctext y=%225%22 text-anchor=%22middle%22 fill=%22%23f3f4f6%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2214%22%3E3%3C/text%3E%3Ctext y=%2274%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2211%22%3EEXHAUST%3C/text%3E%3C/g%3E%3C!-- Horizontal section divider --%3E%3Cline x1=%2216%22 y1=%22266%22 x2=%22984%22 y2=%22266%22 stroke=%22%2327303f%22 stroke-width=%221.5%22/%3E%3C!-- Left side telemetry boxes (Cylinder cutaway & Gearbox) --%3E%3Crect x=%2224%22 y=%22436%22 width=%22150%22 height=%22248%22 fill=%22%2311151d%22 stroke=%22%232a3342%22/%3E%3Crect x=%2270%22 y=%22545%22 width=%2258%22 height=%2234%22 fill=%22%238f98a6%22/%3E%3Ccircle cx=%2299%22 cy=%22650%22 r=%2228%22 fill=%22%2339414f%22/%3E%3Crect x=%22182%22 y=%22436%22 width=%22142%22 height=%22248%22 fill=%22%2311151d%22 stroke=%22%232a3342%22/%3E%3Crect x=%22198%22 y=%22502%22 width=%227%22 height=%2248%22 fill=%22%23c89d54%22/%3E%3Crect x=%22186%22 y=%22672%22 width=%22134%22 height=%226%22 fill=%22%2334d399%22/%3E%3C!-- Center large piston & crankshaft assembly --%3E%3Crect x=%22456%22 y=%22316%22 width=%2276%22 height=%22215%22 fill=%22none%22 stroke=%22%232d3543%22 stroke-width=%2210%22/%3E%3Crect x=%22464%22 y=%22344%22 width=%2260%22 height=%2226%22 fill=%22%239aa3b2%22/%3E%3Cline x1=%22464%22 y1=%22352%22 x2=%22524%22 y2=%22352%22 stroke=%22%23535c6b%22 stroke-width=%222%22/%3E%3Cline x1=%22464%22 y1=%22360%22 x2=%22524%22 y2=%22360%22 stroke=%22%23535c6b%22 stroke-width=%222%22/%3E%3Crect x=%22490%22 y=%22370%22 width=%228%22 height=%22162%22 fill=%22%23cbd5e1%22/%3E%3Ccircle cx=%22494%22 cy=%22576%22 r=%2274%22 fill=%22%231c222d%22 stroke=%22%233a4352%22 stroke-width=%2212%22/%3E%3Ccircle cx=%22494%22 cy=%22532%22 r=%229%22 fill=%22%23cbd5e1%22/%3E%3Crect x=%22486%22 y=%22532%22 width=%2216%22 height=%2248%22 rx=%224%22 fill=%22%235d6778%22/%3E%3C!-- FUEL & TEMP vertical gauge bars --%3E%3Crect x=%22662%22 y=%22326%22 width=%2220%22 height=%22202%22 fill=%22%23181e29%22 stroke=%22%23333d4f%22/%3E%3Crect x=%22700%22 y=%22326%22 width=%2220%22 height=%22202%22 fill=%22%23181e29%22 stroke=%22%23333d4f%22/%3E%3Cline x1=%22698%22 y1=%22366%22 x2=%22722%22 y2=%22366%22 stroke=%22%23ef4444%22 stroke-width=%221.5%22/%3E%3C!-- Right-side RPM tachometer dial --%3E%3Cg transform=%22translate(858, 438)%22%3E%3Cpath d=%22M-86,82 A120,120 0 1,1 86,82%22 fill=%22none%22 stroke=%22%23242b38%22 stroke-width=%2214%22/%3E%3C!-- Redline zone --%3E%3Cpath d=%22M118,-10 A120,120 0 0,1 86,82%22 fill=%22none%22 stroke=%22%23ef4444%22 stroke-width=%2214%22/%3E%3C!-- Orange RPM needle --%3E%3Cline x1=%220%22 y1=%220%22 x2=%22-74%22 y2=%2274%22 stroke=%22%23f97316%22 stroke-width=%223.5%22 stroke-linecap=%22round%22/%3E%3Ctext y=%2254%22 text-anchor=%22middle%22 fill=%22%23f8fafc%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2224%22%3E0%3C/text%3E%3C/g%3E%3C!-- Bottom green health bars --%3E%3Cg fill=%22%2334d399%22%3E%3Crect x=%2224%22 y=%22720%22 width=%22148%22 height=%226%22/%3E%3Crect x=%22182%22 y=%22720%22 width=%22148%22 height=%226%22/%3E%3Crect x=%22340%22 y=%22720%22 width=%22148%22 height=%226%22/%3E%3Crect x=%22498%22 y=%22720%22 width=%22148%22 height=%226%22/%3E%3Crect x=%22656%22 y=%22720%22 width=%22148%22 height=%226%22/%3E%3Crect x=%22814%22 y=%22720%22 width=%22148%22 height=%226%22/%3E%3C/g%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>03</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Ember &amp; Iron</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 4: Interconnected
+           - Links directly to your Interconnected GitHub Pages site
+           - Loads "image_1b7f2f.png" when hosted in your repo, and renders a
+             detailed preview fallback matching your room-grid screenshot.
+           ==================================================================== -->
+      <a href="https://fineyellowcheez.github.io/Interconnected/" target="_blank" rel="noopener noreferrer" class="game-tile tile-inter" data-game="Interconnected">
+        <img
+          class="tile-backdrop"
+          src="image_1b7f2f.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221000%22 height=%22600%22 viewBox=%220 0 1000 600%22%3E%3Cdefs%3E%3Cg id=%22room4%22 stroke=%22%23141414%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22square%22%3E%3Cpath d=%22M0,0 H30 M46,0 H76 V30 M76,46 V76 H46 M30,76 H0 V46 M0,30 V0%22/%3E%3C/g%3E%3Cg id=%22room3%22 stroke=%22%23141414%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22square%22%3E%3Cpath d=%22M0,0 H30 M46,0 H76 V30 M76,46 V76 H0 V46 M0,30 V0%22/%3E%3C/g%3E%3C/defs%3E%3Crect width=%221000%22 height=%22600%22 fill=%22%23ffffff%22/%3E%3C!-- Row 1 --%3E%3Cuse href=%22%23room4%22 x=%2232%22 y=%2226%22/%3E%3Cuse href=%22%23room4%22 x=%22132%22 y=%2226%22/%3E%3Cuse href=%22%23room3%22 x=%22232%22 y=%2226%22/%3E%3Cuse href=%22%23room3%22 x=%22332%22 y=%2226%22/%3E%3Cuse href=%22%23room4%22 x=%22432%22 y=%2226%22/%3E%3Cuse href=%22%23room4%22 x=%22532%22 y=%2212%22/%3E%3Cuse href=%22%23room4%22 x=%22632%22 y=%2226%22/%3E%3Cuse href=%22%23room4%22 x=%22732%22 y=%2254%22/%3E%3Cuse href=%22%23room4%22 x=%22832%22 y=%2226%22/%3E%3Cuse href=%22%23room4%22 x=%22932%22 y=%2226%22/%3E%3C!-- Row 2 --%3E%3Cuse href=%22%23room4%22 x=%2232%22 y=%22128%22/%3E%3Cuse href=%22%23room3%22 x=%22132%22 y=%22128%22/%3E%3Cuse href=%22%23room3%22 x=%22232%22 y=%22128%22/%3E%3Cuse href=%22%23room3%22 x=%22332%22 y=%22128%22/%3E%3Cuse href=%22%23room4%22 x=%22432%22 y=%22128%22/%3E%3Cuse href=%22%23room4%22 x=%22532%22 y=%22128%22/%3E%3Cuse href=%22%23room4%22 x=%22632%22 y=%22128%22/%3E%3Cuse href=%22%23room4%22 x=%22832%22 y=%22128%22/%3E%3Cuse href=%22%23room4%22 x=%22932%22 y=%22128%22/%3E%3C!-- Row 3 --%3E%3Cuse href=%22%23room4%22 x=%2232%22 y=%22240%22/%3E%3Cuse href=%22%23room4%22 x=%22132%22 y=%22300%22/%3E%3Cuse href=%22%23room4%22 x=%22232%22 y=%22228%22/%3E%3Cuse href=%22%23room4%22 x=%22332%22 y=%22228%22/%3E%3Cuse href=%22%23room4%22 x=%22432%22 y=%22228%22/%3E%3Cuse href=%22%23room4%22 x=%22532%22 y=%22228%22/%3E%3Cuse href=%22%23room4%22 x=%22632%22 y=%22228%22/%3E%3Cuse href=%22%23room4%22 x=%22832%22 y=%22228%22/%3E%3Cuse href=%22%23room4%22 x=%22932%22 y=%22228%22/%3E%3C!-- Row 4 --%3E%3Cuse href=%22%23room4%22 x=%22232%22 y=%22330%22/%3E%3Cuse href=%22%23room4%22 x=%22332%22 y=%22330%22/%3E%3Cuse href=%22%23room4%22 x=%22432%22 y=%22330%22/%3E%3Cuse href=%22%23room4%22 x=%22532%22 y=%22330%22/%3E%3Cuse href=%22%23room4%22 x=%22632%22 y=%22330%22/%3E%3Cuse href=%22%23room4%22 x=%22732%22 y=%22326%22/%3E%3Cuse href=%22%23room4%22 x=%22832%22 y=%22330%22/%3E%3Cuse href=%22%23room4%22 x=%22932%22 y=%22330%22/%3E%3C!-- Row 5 --%3E%3Cuse href=%22%23room4%22 x=%2232%22 y=%22432%22/%3E%3Cuse href=%22%23room3%22 x=%22132%22 y=%22432%22/%3E%3Cuse href=%22%23room4%22 x=%22332%22 y=%22432%22/%3E%3Cuse href=%22%23room4%22 x=%22432%22 y=%22432%22/%3E%3Cuse href=%22%23room4%22 x=%22532%22 y=%22432%22/%3E%3Cuse href=%22%23room4%22 x=%22632%22 y=%22432%22/%3E%3Cuse href=%22%23room4%22 x=%22732%22 y=%22432%22/%3E%3Cuse href=%22%23room4%22 x=%22832%22 y=%22432%22/%3E%3Cuse href=%22%23room4%22 x=%22932%22 y=%22432%22/%3E%3C!-- Row 6 (bottom edge) --%3E%3Cuse href=%22%23room4%22 x=%2232%22 y=%22534%22/%3E%3Cuse href=%22%23room4%22 x=%22132%22 y=%22534%22/%3E%3Cuse href=%22%23room4%22 x=%22332%22 y=%22534%22/%3E%3Cuse href=%22%23room4%22 x=%22432%22 y=%22534%22/%3E%3Cuse href=%22%23room4%22 x=%22532%22 y=%22534%22/%3E%3Cuse href=%22%23room4%22 x=%22632%22 y=%22534%22/%3E%3Cuse href=%22%23room4%22 x=%22832%22 y=%22534%22/%3E%3Cuse href=%22%23room4%22 x=%22932%22 y=%22534%22/%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>04</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Interconnected</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 5: Puzl
+           - Links directly to your Puzl GitHub Pages site
+           - Loads "image_1bd5e3.png" when hosted in your repo, and renders a
+             detailed preview fallback matching your Puzl screenshot.
+           ==================================================================== -->
+      <a href="https://fineyellowcheez.github.io/Puzl/" target="_blank" rel="noopener noreferrer" class="game-tile tile-puzl" data-game="Puzl">
+        <img
+          class="tile-backdrop"
+          src="image_1bd5e3.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22820%22 height=%22980%22 viewBox=%220 0 820 980%22%3E%3Crect width=%22820%22 height=%22980%22 fill=%22%23edf1f4%22/%3E%3C!-- Overlapping purple and warm yellow circles --%3E%3Ccircle cx=%22354%22 cy=%22112%22 r=%2230%22 fill=%22%237c63f5%22/%3E%3Ccircle cx=%22382%22 cy=%22112%22 r=%2230%22 fill=%22%23f2b91d%22 fill-opacity=%220.92%22/%3E%3C!-- Bold dark Puzl wordmark + yellow dot --%3E%3Ctext x=%22354%22 y=%22248%22 text-anchor=%22middle%22 fill=%22%23161d29%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2264%22 letter-spacing=%22-1.5%22%3EPuzl%3C/text%3E%3Ccircle cx=%22446%22 cy=%22242%22 r=%227%22 fill=%22%23f2b91d%22/%3E%3C!-- Subtitle --%3E%3Ctext x=%22368%22 y=%22320%22 text-anchor=%22middle%22 fill=%22%234f5b6b%22 font-family=%22sans-serif%22 font-weight=%22500%22 font-size=%2224%22%3EA daily stop for sharp little puzzles %E2%80%94 logic,%3C/text%3E%3Ctext x=%22368%22 y=%22354%22 text-anchor=%22middle%22 fill=%22%234f5b6b%22 font-family=%22sans-serif%22 font-weight=%22500%22 font-size=%2224%22%3Ewords, and everything between.%3C/text%3E%3C!-- Section label --%3E%3Ctext x=%2228%22 y=%22436%22 fill=%22%237b8794%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2218%22 letter-spacing=%223%22%3EGAMES%3C/text%3E%3C!-- Left Card: VennAgain --%3E%3Crect x=%22-60%22 y=%22466%22 width=%22420%22 height=%22320%22 rx=%2224%22 fill=%22%23ffffff%22/%3E%3Crect x=%2282%22 y=%22502%22 width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23735bf2%22/%3E%3Ccircle cx=%22120%22 cy=%22552%22 r=%2222%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%226%22/%3E%3Ccircle cx=%22144%22 cy=%22552%22 r=%2222%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%226%22/%3E%3Ctext x=%22132%22 y=%22650%22 text-anchor=%22middle%22 fill=%22%23161d29%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2228%22%3EVennAgain%3C/text%3E%3Ctext x=%22132%22 y=%22684%22 text-anchor=%22middle%22 fill=%22%235c6878%22 font-family=%22sans-serif%22 font-size=%2219%22%3El logic puzzle about overlapping%3C/text%3E%3C!-- Right Card: Deconstruct --%3E%3Crect x=%22386%22 y=%22466%22 width=%22420%22 height=%22320%22 rx=%2224%22 fill=%22%23ffffff%22/%3E%3Crect x=%22546%22 y=%22502%22 width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2322a06b%22/%3E%3Crect x=%22564%22 y=%22526%22 width=%2228%22 height=%2252%22 rx=%226%22 fill=%22%23ffffff%22/%3E%3Crect x=%22600%22 y=%22526%22 width=%2228%22 height=%2252%22 rx=%226%22 fill=%22%2395d5b2%22/%3E%3Ctext x=%22596%22 y=%22650%22 text-anchor=%22middle%22 fill=%22%23161d29%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2228%22%3EDeconstruct%3C/text%3E%3Ctext x=%22596%22 y=%22684%22 text-anchor=%22middle%22 fill=%22%235c6878%22 font-family=%22sans-serif%22 font-size=%2219%22%3EA reverse-engineering word puzzle.%3C/text%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>05</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Puzl</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 6: Scrybl (Coming Soon)
+           - Replace href="#scrybl" with your Scrybl GitHub Pages URL once live
+           - Features a tilted (-42deg), slightly blurred editorial "Coming soon"
+             typographic backdrop matching the rest of the studio cards.
+           ==================================================================== -->
+      <a href="#scrybl" class="game-tile tile-scrybl" data-game="Scrybl" data-coming-soon="true">
+        <img
+          class="tile-backdrop"
+          src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22680%22 viewBox=%220 0 900 680%22%3E%3Crect width=%22900%22 height=%22680%22 fill=%22%231f1e1b%22/%3E%3Cg stroke=%22%2332302b%22 stroke-width=%221.5%22%3E%3Cline x1=%220%22 y1=%22110%22 x2=%22900%22 y2=%22110%22/%3E%3Cline x1=%220%22 y1=%22225%22 x2=%22900%22 y2=%22225%22/%3E%3Cline x1=%220%22 y1=%22340%22 x2=%22900%22 y2=%22340%22/%3E%3Cline x1=%220%22 y1=%22455%22 x2=%22900%22 y2=%22455%22/%3E%3Cline x1=%220%22 y1=%22570%22 x2=%22900%22 y2=%22570%22/%3E%3C/g%3E%3Cg font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2256%22 letter-spacing=%222%22%3E%3Ctext x=%22450%22 y=%22186%22 text-anchor=%22middle%22 fill=%22%2357534a%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22302%22 text-anchor=%22middle%22 fill=%22%23a8a296%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22416%22 text-anchor=%22middle%22 fill=%22%23f05d3b%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22530%22 text-anchor=%22middle%22 fill=%22%237d786d%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3C/g%3E%3C/svg%3E"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>06</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Scrybl</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 7: Skill Tree (Coming Soon)
+           - Replace href="#skill-tree" with your Skill Tree GitHub Pages URL once live
+           - Features a tilted (-39deg), slightly blurred editorial "Coming soon"
+             typographic backdrop matching the studio style.
+           ==================================================================== -->
+      <a href="#skill-tree" class="game-tile tile-skilltree" data-game="Skill Tree" data-coming-soon="true">
+        <img
+          class="tile-backdrop"
+          src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22680%22 viewBox=%220 0 900 680%22%3E%3Crect width=%22900%22 height=%22680%22 fill=%22%231f1e1b%22/%3E%3Cg stroke=%22%2332302b%22 stroke-width=%221.5%22%3E%3Cline x1=%220%22 y1=%22110%22 x2=%22900%22 y2=%22110%22/%3E%3Cline x1=%220%22 y1=%22225%22 x2=%22900%22 y2=%22225%22/%3E%3Cline x1=%220%22 y1=%22340%22 x2=%22900%22 y2=%22340%22/%3E%3Cline x1=%220%22 y1=%22455%22 x2=%22900%22 y2=%22455%22/%3E%3Cline x1=%220%22 y1=%22570%22 x2=%22900%22 y2=%22570%22/%3E%3C/g%3E%3Cg font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2256%22 letter-spacing=%222%22%3E%3Ctext x=%22450%22 y=%22186%22 text-anchor=%22middle%22 fill=%22%2357534a%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22302%22 text-anchor=%22middle%22 fill=%22%23a8a296%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22416%22 text-anchor=%22middle%22 fill=%22%23f05d3b%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22530%22 text-anchor=%22middle%22 fill=%22%237d786d%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3C/g%3E%3C/svg%3E"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>07</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Skill Tree</h2>
+      </a>
+
+    </main>
+
+    <footer class="site-footer">
+      <span>KNOCKED</span>
+      <span>SELECT A BUILD</span>
+    </footer>
+  </div>
+
+  <!-- Subtle status pill if a link is still set to "#" -->
+  <div class="notice-pill" id="noticePill" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // Trigger bounce smoothly on touch/tap as well as hover
+      const logo = document.getElementById('knockedLogo');
+      if (logo) {
+        logo.addEventListener('click', function (e) {
+          e.preventDefault();
+          logo.classList.remove('is-bouncing');
+          // Force reflow so rapid clicks re-trigger the animation cleanly
+          void logo.offsetWidth;
+          logo.classList.add('is-bouncing');
+        });
+      }
+
+      // Friendly placeholder feedback until real GitHub Pages URLs are pasted in
+      const tiles = document.querySelectorAll('.game-tile');
+      const pill = document.getElementById('noticePill');
+      let hideTimer = null;
+
+      tiles.forEach(function (tile) {
+        tile.addEventListener('click', function (e) {
+          const href = tile.getAttribute('href');
+          if (!href || href.startsWith('#')) {
+            e.preventDefault();
+            const gameName = tile.getAttribute('data-game') || 'Game';
+            const isComingSoon = tile.getAttribute('data-coming-soon') === 'true';
+            pill.textContent = isComingSoon
+              ? gameName + ' — coming soon'
+              : gameName + ' — link not set yet (' + href + ')';
+            pill.classList.add('visible');
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(function () {
+              pill.classList.remove('visible');
+            }, 2600);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
