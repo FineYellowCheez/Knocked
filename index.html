@@ -321,6 +321,7 @@
     .tile-puzl      { --tilt: -39deg; }
     .tile-scrybl    { --tilt: -42deg; }
     .tile-skilltree { --tilt: -39deg; }
+    .tile-dominos   { --tilt: -41deg; }
 
     /* Shift PIK screenshot framing so the 6-dot logo, PIK title, and version badge sit balanced in view */
     .game-tile.tile-pik .tile-backdrop {
@@ -346,6 +347,19 @@
     .game-tile.tile-puzl:focus-visible .tile-backdrop {
       filter: blur(2.5px) brightness(0.94) contrast(1.08);
       transform: rotate(-36.5deg) scale(1.19);
+    }
+
+    /* Frame Skill Tree's portrait node network so the central hub and colored branches fill the angled card */
+    .game-tile.tile-skilltree .tile-backdrop {
+      object-position: 62% 52%;
+      transform-origin: 56% 52%;
+      transform: rotate(-39deg) scale(1.42);
+    }
+
+    .game-tile.tile-skilltree:hover .tile-backdrop,
+    .game-tile.tile-skilltree:focus-visible .tile-backdrop {
+      filter: blur(2.5px) brightness(0.95) contrast(1.1);
+      transform: rotate(-36.5deg) scale(1.48);
     }
 
     .game-tile:hover .tile-backdrop,
@@ -460,10 +474,10 @@
       <a href="#top" class="brand-mark" id="knockedLogo" aria-label="Knocked">
         <span class="letter letter-k1" aria-hidden="true">K</span><span class="letter letter-n" aria-hidden="true">n</span><span class="bounce-o" aria-hidden="true">o</span><span class="letter letter-c" aria-hidden="true">c</span><span class="letter letter-k2" aria-hidden="true">k</span><span class="letter letter-e" aria-hidden="true">e</span><span class="letter letter-d" aria-hidden="true">d</span>
       </a>
-      <span class="index-tag">Games / 07</span>
+      <span class="index-tag">Games / 08</span>
     </header>
 
-    <!-- Main 7-button directory -->
+    <!-- Main 8-button directory -->
     <main class="games-grid" aria-label="Games Directory">
 
       <!-- ====================================================================
@@ -598,15 +612,16 @@
       </a>
 
       <!-- ====================================================================
-           GAME 7: Skill Tree (Coming Soon)
-           - Replace href="#skill-tree" with your Skill Tree GitHub Pages URL once live
-           - Features a tilted (-39deg), slightly blurred editorial "Coming soon"
-             typographic backdrop matching the studio style.
+           GAME 7: Skill Tree
+           - Links directly to your Skill Tree GitHub Pages site
+           - Loads "image_fa8841.png" when hosted in your repo, and renders a
+             detailed preview fallback matching your node-network screenshot.
            ==================================================================== -->
-      <a href="#skill-tree" class="game-tile tile-skilltree" data-game="Skill Tree" data-coming-soon="true">
+      <a href="https://fineyellowcheez.github.io/Skill-Tree/" target="_blank" rel="noopener noreferrer" class="game-tile tile-skilltree" data-game="Skill Tree">
         <img
           class="tile-backdrop"
-          src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22680%22 viewBox=%220 0 900 680%22%3E%3Crect width=%22900%22 height=%22680%22 fill=%22%231f1e1b%22/%3E%3Cg stroke=%22%2332302b%22 stroke-width=%221.5%22%3E%3Cline x1=%220%22 y1=%22110%22 x2=%22900%22 y2=%22110%22/%3E%3Cline x1=%220%22 y1=%22225%22 x2=%22900%22 y2=%22225%22/%3E%3Cline x1=%220%22 y1=%22340%22 x2=%22900%22 y2=%22340%22/%3E%3Cline x1=%220%22 y1=%22455%22 x2=%22900%22 y2=%22455%22/%3E%3Cline x1=%220%22 y1=%22570%22 x2=%22900%22 y2=%22570%22/%3E%3C/g%3E%3Cg font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2256%22 letter-spacing=%222%22%3E%3Ctext x=%22450%22 y=%22186%22 text-anchor=%22middle%22 fill=%22%2357534a%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22302%22 text-anchor=%22middle%22 fill=%22%23a8a296%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22416%22 text-anchor=%22middle%22 fill=%22%23f05d3b%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22530%22 text-anchor=%22middle%22 fill=%22%237d786d%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3C/g%3E%3C/svg%3E"
+          src="image_fa8841.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22540%22 height=%221080%22 viewBox=%220 0 540 1080%22%3E%3Cdefs%3E%3Cpattern id=%22dots%22 width=%2245%22 height=%2245%22 patternUnits=%22userSpaceOnUse%22%3E%3Crect x=%2220%22 y=%2220%22 width=%223%22 height=%223%22 fill=%22%23252830%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=%22540%22 height=%221080%22 fill=%22%2314161a%22/%3E%3Crect width=%22540%22 height=%221080%22 fill=%22url(%23dots)%22/%3E%3C!-- Branch connections --%3E%3Cg stroke-width=%222.4%22 fill=%22none%22%3E%3C!-- Gold / Amber left branch --%3E%3Cpath d=%22M335,585 L278,616 L208,672 L118,670 L56,668 L34,602 L72,554 L204,544 L172,638%22 stroke=%22%23b88b3a%22/%3E%3Cpath d=%22M72,554 L28,506 L34,420 L102,394 L52,326 L34,244%22 stroke=%22%23b88b3a%22/%3E%3Cpath d=%22M-10,775 L34,808 L-10,855%22 stroke=%22%23b88b3a%22/%3E%3C!-- Purple / Lavender upper-mid branch --%3E%3Cpath d=%22M368,546 L336,472 L252,498 L226,418 L280,362 L344,332 L406,374 L418,444%22 stroke=%22%238b72c9%22/%3E%3Cpath d=%22M252,498 L136,498 L102,498 L92,436%22 stroke=%22%238b72c9%22/%3E%3Cpath d=%22M278,616 L300,524 L232,592%22 stroke=%22%236a76c9%22/%3E%3C!-- Blue upper-right branch --%3E%3Cpath d=%22M416,542 L462,474 L528,448%22 stroke=%22%23537be0%22/%3E%3Cpath d=%22M226,418 L210,336 L242,244 L338,228 L430,274%22 stroke=%22%23537be0%22/%3E%3Cpath d=%22M338,228 L344,332%22 stroke=%22%23537be0%22/%3E%3Cpath d=%22M396,318 L456,338 L518,314 L504,398 L554,412%22 stroke=%22%23537be0%22/%3E%3Cpath d=%22M500,660 L488,732 L554,686 L500,660%22 stroke=%22%23537be0%22/%3E%3C!-- Green / Teal lower branch --%3E%3Cpath d=%22M398,630 L408,700 L398,798 L334,792 L270,746 L346,698 L334,792 L262,802 L192,784 L164,846 L148,932%22 stroke=%22%234f8270%22/%3E%3Cpath d=%22M398,798 L344,854 L340,926 L402,906%22 stroke=%22%234f8270%22/%3E%3C!-- Terracotta / Orange links --%3E%3Cpath d=%22M438,584 L510,592%22 stroke=%22%23b85e3e%22/%3E%3Cpath d=%22M136,498 L194,468 L164,412%22 stroke=%22%23b85e3e%22/%3E%3Cpath d=%22M34,808 L130,774 M164,846 L232,876 M340,926 L298,1004 M402,906 L432,960 M338,228 L418,168%22 stroke=%22%23323640%22 stroke-width=%221.8%22/%3E%3C/g%3E%3C!-- Central Hub Node --%3E%3Cg transform=%22translate(390, 580)%22%3E%3Ccircle r=%2250%22 fill=%22%231d2027%22 stroke=%22%23282c36%22 stroke-width=%222%22/%3E%3Ccircle r=%2241%22 fill=%22%232d323e%22 stroke=%22%235c6372%22 stroke-width=%223%22/%3E%3Ccircle r=%2217%22 fill=%22%238a92a1%22/%3E%3C/g%3E%3C!-- Small green accent spores around hub --%3E%3Ccircle cx=%22354%22 cy=%22512%22 r=%224%22 fill=%22%23558b76%22/%3E%3Ccircle cx=%22368%22 cy=%22522%22 r=%224%22 fill=%22%23558b76%22/%3E%3Ccircle cx=%22446%22 cy=%22550%22 r=%224.5%22 fill=%22%23558b76%22/%3E%3Ccircle cx=%22324%22 cy=%22624%22 r=%224.5%22 fill=%22%23558b76%22/%3E%3C!-- Gold / Amber Nodes --%3E%3Cg fill=%22%23181a1f%22 stroke-width=%225.5%22%3E%3Ccircle cx=%22278%22 cy=%22616%22 r=%2216%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%22208%22 cy=%22672%22 r=%2214%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%22118%22 cy=%22670%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%2256%22 cy=%22668%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%2234%22 cy=%22602%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%2272%22 cy=%22554%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%22204%22 cy=%22544%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%22172%22 cy=%22638%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%2228%22 cy=%22506%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%2234%22 cy=%22420%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%22102%22 cy=%22394%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%2252%22 cy=%22326%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%2234%22 cy=%22244%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%2234%22 cy=%22808%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3Ccircle cx=%2266%22 cy=%22750%22 r=%2213%22 stroke=%22%23e6b45c%22/%3E%3C/g%3E%3C!-- Purple / Lavender Nodes --%3E%3Cg fill=%22%23181a1f%22 stroke-width=%225.5%22%3E%3Ccircle cx=%22336%22 cy=%22472%22 r=%2216%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22252%22 cy=%22498%22 r=%2214%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22136%22 cy=%22498%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%2292%22 cy=%22436%22 r=%2216%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22300%22 cy=%22524%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22226%22 cy=%22418%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22280%22 cy=%22362%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22344%22 cy=%22332%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22344%22 cy=%22404%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22406%22 cy=%22374%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22418%22 cy=%22444%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22286%22 cy=%22168%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3Ccircle cx=%22252%22 cy=%22798%22 r=%2213%22 stroke=%22%23b39ef5%22/%3E%3C/g%3E%3C!-- Blue Nodes --%3E%3Cg fill=%22%23181a1f%22 stroke-width=%225.5%22%3E%3Ccircle cx=%22462%22 cy=%22474%22 r=%2216%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22528%22 cy=%22448%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22232%22 cy=%22592%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22210%22 cy=%22336%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22242%22 cy=%22244%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22338%22 cy=%22228%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22430%22 cy=%22274%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22396%22 cy=%22318%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22456%22 cy=%22338%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22518%22 cy=%22314%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22504%22 cy=%22398%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22500%22 cy=%22660%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3Ccircle cx=%22488%22 cy=%22732%22 r=%2213%22 stroke=%22%236e96fa%22/%3E%3C/g%3E%3C!-- Green / Teal Nodes --%3E%3Cg fill=%22%23181a1f%22 stroke-width=%225.5%22%3E%3Ccircle cx=%22408%22 cy=%22700%22 r=%2216%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22398%22 cy=%22798%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22334%22 cy=%22792%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22346%22 cy=%22698%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22270%22 cy=%22746%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22192%22 cy=%22784%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22164%22 cy=%22846%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22148%22 cy=%22932%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22344%22 cy=%22854%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22340%22 cy=%22926%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3Ccircle cx=%22402%22 cy=%22906%22 r=%2213%22 stroke=%22%236ba38e%22/%3E%3C/g%3E%3C!-- Terracotta / Orange Nodes --%3E%3Cg fill=%22%23181a1f%22 stroke-width=%225.5%22%3E%3Ccircle cx=%22510%22 cy=%22592%22 r=%2216%22 stroke=%22%23d97656%22/%3E%3Ccircle cx=%22194%22 cy=%22468%22 r=%2213%22 stroke=%22%23d97656%22/%3E%3Ccircle cx=%22164%22 cy=%22412%22 r=%2213%22 stroke=%22%23d97656%22/%3E%3C/g%3E%3C!-- Unlit outer ring nodes --%3E%3Cg fill=%22%23181a1f%22 stroke-width=%223.5%22%3E%3Ccircle cx=%22418%22 cy=%22168%22 r=%2213%22 stroke=%22%23a65d44%22/%3E%3Ccircle cx=%22418%22 cy=%22168%22 r=%224%22 fill=%22%23a65d44%22 stroke=%22none%22/%3E%3Ccircle cx=%22140%22 cy=%22340%22 r=%2213%22 stroke=%22%23a65d44%22/%3E%3Ccircle cx=%22140%22 cy=%22340%22 r=%224%22 fill=%22%23a65d44%22 stroke=%22none%22/%3E%3Ccircle cx=%22280%22 cy=%22684%22 r=%2213%22 stroke=%22%234c7566%22/%3E%3Ccircle cx=%22280%22 cy=%22684%22 r=%224%22 fill=%22%234c7566%22 stroke=%22none%22/%3E%3Ccircle cx=%22232%22 cy=%22876%22 r=%2213%22 stroke=%22%234c7566%22/%3E%3Ccircle cx=%22232%22 cy=%22876%22 r=%224%22 fill=%22%234c7566%22 stroke=%22none%22/%3E%3Ccircle cx=%22212%22 cy=%22952%22 r=%2213%22 stroke=%22%234c7566%22/%3E%3Ccircle cx=%22212%22 cy=%22952%22 r=%224%22 fill=%22%234c7566%22 stroke=%22none%22/%3E%3Ccircle cx=%22298%22 cy=%221004%22 r=%2213%22 stroke=%22%234c7566%22/%3E%3Ccircle cx=%22298%22 cy=%221004%22 r=%224%22 fill=%22%234c7566%22 stroke=%22none%22/%3E%3Ccircle cx=%22432%22 cy=%22960%22 r=%2213%22 stroke=%22%234c7566%22/%3E%3Ccircle cx=%22432%22 cy=%22960%22 r=%224%22 fill=%22%234c7566%22 stroke=%22none%22/%3E%3Ccircle cx=%22130%22 cy=%22774%22 r=%2213%22 stroke=%22%239c793b%22/%3E%3Ccircle cx=%22130%22 cy=%22774%22 r=%224%22 fill=%22%239c793b%22 stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E';"
           alt=""
           aria-hidden="true"
         />
@@ -616,6 +631,27 @@
           <span class="tile-arrow" aria-hidden="true">&#8599;</span>
         </div>
         <h2 class="tile-title">Skill Tree</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 8: Dominos (Coming Soon)
+           - Replace href="#dominos" with your Dominos GitHub Pages URL once live
+           - Features a tilted (-41deg), slightly blurred editorial "Coming soon"
+             typographic backdrop matching Scrybl and Skill Tree.
+           ==================================================================== -->
+      <a href="#dominos" class="game-tile tile-dominos" data-game="Dominos" data-coming-soon="true">
+        <img
+          class="tile-backdrop"
+          src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22680%22 viewBox=%220 0 900 680%22%3E%3Crect width=%22900%22 height=%22680%22 fill=%22%231f1e1b%22/%3E%3Cg stroke=%22%2332302b%22 stroke-width=%221.5%22%3E%3Cline x1=%220%22 y1=%22110%22 x2=%22900%22 y2=%22110%22/%3E%3Cline x1=%220%22 y1=%22225%22 x2=%22900%22 y2=%22225%22/%3E%3Cline x1=%220%22 y1=%22340%22 x2=%22900%22 y2=%22340%22/%3E%3Cline x1=%220%22 y1=%22455%22 x2=%22900%22 y2=%22455%22/%3E%3Cline x1=%220%22 y1=%22570%22 x2=%22900%22 y2=%22570%22/%3E%3C/g%3E%3Cg font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2256%22 letter-spacing=%222%22%3E%3Ctext x=%22450%22 y=%22186%22 text-anchor=%22middle%22 fill=%22%2357534a%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22302%22 text-anchor=%22middle%22 fill=%22%23a8a296%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22416%22 text-anchor=%22middle%22 fill=%22%23f05d3b%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22530%22 text-anchor=%22middle%22 fill=%22%237d786d%22%3ECOMING SOON %C2%B7 COMING SOON%3C/text%3E%3C/g%3E%3C/svg%3E"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>08</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Dominos</h2>
       </a>
 
     </main>
