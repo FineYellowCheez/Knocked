@@ -324,6 +324,16 @@
     .tile-dominos   { --tilt: -41deg; }
     .tile-pool      { --tilt: -40deg; }
     .tile-strings   { --tilt: -38deg; }
+    .tile-blobed    { --tilt: -39deg; }
+
+    /* Subtle coming-soon card treatment */
+    .game-tile[data-coming-soon="true"] {
+      cursor: default;
+    }
+
+    .game-tile[data-coming-soon="true"] .tile-arrow {
+      opacity: 0.45;
+    }
 
     /* Shift PIK screenshot framing so the 6-dot logo, PIK title, and version badge sit balanced in view */
     .game-tile.tile-pik .tile-backdrop {
@@ -498,10 +508,10 @@
       <a href="#top" class="brand-mark" id="knockedLogo" aria-label="Knocked">
         <span class="letter letter-k1" aria-hidden="true">K</span><span class="letter letter-n" aria-hidden="true">n</span><span class="bounce-o" aria-hidden="true">o</span><span class="letter letter-c" aria-hidden="true">c</span><span class="letter letter-k2" aria-hidden="true">k</span><span class="letter letter-e" aria-hidden="true">e</span><span class="letter letter-d" aria-hidden="true">d</span>
       </a>
-      <span class="index-tag">Games / 10</span>
+      <span class="index-tag">Games / 11</span>
     </header>
 
-    <!-- Main 10-button directory -->
+    <!-- Main 11-button directory -->
     <main class="games-grid" aria-label="Games Directory">
 
       <!-- ====================================================================
@@ -725,6 +735,27 @@
           <span class="tile-arrow" aria-hidden="true">&#8599;</span>
         </div>
         <h2 class="tile-title">Pulling Strings</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 11: Blobed (Coming Soon)
+           ==================================================================== -->
+      <a href="#blobed" class="game-tile tile-blobed" data-game="Blobed" data-coming-soon="true">
+        <img
+          class="tile-backdrop"
+          src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22680%22 viewBox=%220 0 900 680%22%3E%3Crect width=%22900%22 height=%22680%22 fill=%22%23161614%22/%3E%3Cg font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2254%22 letter-spacing=%226%22 fill=%22%23f3f1ea%22 fill-opacity=%220.11%22 text-anchor=%22middle%22%3E%3Ctext x=%22450%22 y=%2290%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22185%22%3EBLOBED %E2%80%A2 COMING SOON %E2%80%A2 BLOBED%3C/text%3E%3Ctext x=%22450%22 y=%22280%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22375%22 fill-opacity=%220.17%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22470%22%3ECOMING SOON %E2%80%A2 BLOBED %E2%80%A2 COMING%3C/text%3E%3Ctext x=%22450%22 y=%22565%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22660%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3C/g%3E%3C/svg%3E"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>11</span>
+          <span class="tile-arrow" aria-hidden="true">&#8226;</span>
+        </div>
+        <div class="tile-title-row">
+          <h2 class="tile-title">Blobed</h2>
+          <span class="tile-badge">Coming Soon</span>
+        </div>
       </a>
 
     </main>
