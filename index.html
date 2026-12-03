@@ -325,6 +325,9 @@
     .tile-pool      { --tilt: -40deg; }
     .tile-strings   { --tilt: -38deg; }
     .tile-blobed    { --tilt: -39deg; }
+    .tile-cube      { --tilt: -42deg; }
+    .tile-stocks    { --tilt: -39deg; }
+    .tile-assembly  { --tilt: -41deg; }
 
     /* Subtle coming-soon card treatment */
     .game-tile[data-coming-soon="true"] {
@@ -508,10 +511,10 @@
       <a href="#top" class="brand-mark" id="knockedLogo" aria-label="Knocked">
         <span class="letter letter-k1" aria-hidden="true">K</span><span class="letter letter-n" aria-hidden="true">n</span><span class="bounce-o" aria-hidden="true">o</span><span class="letter letter-c" aria-hidden="true">c</span><span class="letter letter-k2" aria-hidden="true">k</span><span class="letter letter-e" aria-hidden="true">e</span><span class="letter letter-d" aria-hidden="true">d</span>
       </a>
-      <span class="index-tag">Games / 11</span>
+      <span class="index-tag">Games / 14</span>
     </header>
 
-    <!-- Main 11-button directory -->
+    <!-- Main 14-button directory -->
     <main class="games-grid" aria-label="Games Directory">
 
       <!-- ====================================================================
@@ -738,22 +741,90 @@
       </a>
 
       <!-- ====================================================================
-           GAME 11: Blobed (Coming Soon)
+           GAME 11: Blobed
+           - Links directly to your Blobed GitHub Pages site
+           - Loads "image_a1c55e.png" when hosted in your repo, and renders a
+             detailed preview fallback matching your squishy numbered blobs.
            ==================================================================== -->
-      <a href="#blobed" class="game-tile tile-blobed" data-game="Blobed" data-coming-soon="true">
+      <a href="https://fineyellowcheez.github.io/Blobed/" target="_blank" rel="noopener noreferrer" class="game-tile tile-blobed" data-game="Blobed">
         <img
           class="tile-backdrop"
-          src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22680%22 viewBox=%220 0 900 680%22%3E%3Crect width=%22900%22 height=%22680%22 fill=%22%23161614%22/%3E%3Cg font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2254%22 letter-spacing=%226%22 fill=%22%23f3f1ea%22 fill-opacity=%220.11%22 text-anchor=%22middle%22%3E%3Ctext x=%22450%22 y=%2290%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22185%22%3EBLOBED %E2%80%A2 COMING SOON %E2%80%A2 BLOBED%3C/text%3E%3Ctext x=%22450%22 y=%22280%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22375%22 fill-opacity=%220.17%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22470%22%3ECOMING SOON %E2%80%A2 BLOBED %E2%80%A2 COMING%3C/text%3E%3Ctext x=%22450%22 y=%22565%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22450%22 y=%22660%22%3ECOMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3C/g%3E%3C/svg%3E"
+          src="image_a1c55e.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22840%22 height=%22620%22 viewBox=%220 0 840 620%22%3E%3Crect width=%22840%22 height=%22620%22 fill=%22%230b0d10%22/%3E%3C!-- Large hot-pink soft-body blob on left (4) --%3E%3Cpath d=%22M-30,45 C110,48 242,102 272,226 C295,320 294,394 242,494 C205,565 158,615 72,625 L-30,625 Z%22 fill=%22%23ff5fa2%22 stroke=%22%230b0d10%22 stroke-width=%2210%22 stroke-linejoin=%22round%22/%3E%3C!-- Bright mint-green soft-body blob at top center (8) --%3E%3Cpath d=%22M276,204 C272,82 372,14 494,16 C614,18 702,108 702,222 C702,306 648,412 588,414 C536,416 446,368 352,350 C296,340 278,298 276,204 Z%22 fill=%22%2327dfa8%22 stroke=%22%230b0d10%22 stroke-width=%2210%22 stroke-linejoin=%22round%22/%3E%3C!-- Warm golden-yellow soft-body blob at bottom center (4) --%3E%3Cpath d=%22M286,368 C312,340 374,352 464,380 C556,408 594,424 604,484 C614,548 614,592 554,625 L234,625 C196,584 196,536 226,458 C246,408 268,388 286,368 Z%22 fill=%22%23ffd438%22 stroke=%22%230b0d10%22 stroke-width=%2210%22 stroke-linejoin=%22round%22/%3E%3C!-- Vibrant royal-blue soft-body blob on right (1) --%3E%3Cpath d=%22M606,436 C612,388 672,302 708,242 C748,184 804,182 865,184 L865,625 L636,625 C604,580 598,504 606,436 Z%22 fill=%22%233b82f6%22 stroke=%22%230b0d10%22 stroke-width=%2210%22 stroke-linejoin=%22round%22/%3E%3C!-- Bold rounded dark numerals --%3E%3Cg fill=%22%23121417%22 font-family=%22sans-serif%22 font-weight=%22900%22 text-anchor=%22middle%22%3E%3Ctext x=%2222%22 y=%22415%22 font-size=%22215%22%3E4%3C/text%3E%3Ctext x=%22490%22 y=%22252%22 font-size=%22126%22%3E8%3C/text%3E%3Ctext x=%22404%22 y=%22536%22 font-size=%22112%22%3E4%3C/text%3E%3Ctext x=%22820%22 y=%22476%22 font-size=%22164%22%3E1%3C/text%3E%3C/g%3E%3C/svg%3E';"
           alt=""
           aria-hidden="true"
         />
         <div class="tile-scrim" aria-hidden="true"></div>
         <div class="tile-meta">
           <span>11</span>
-          <span class="tile-arrow" aria-hidden="true">&#8226;</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Blobed</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 12: Cube of Rage
+           - Links directly to your Cube of Rage GitHub Pages site
+           - Loads "image_daa2ec.png" when hosted in your repo, and renders a
+             detailed preview fallback matching your Cube of Rage screenshot.
+           ==================================================================== -->
+      <a href="https://fineyellowcheez.github.io/Cube-of-Rage/" target="_blank" rel="noopener noreferrer" class="game-tile tile-cube" data-game="Cube of Rage">
+        <img
+          class="tile-backdrop"
+          src="image_daa2ec.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22540%22 height=%22960%22 viewBox=%220 0 540 960%22%3E%3Cdefs%3E%3Cpattern id=%22rageGrid%22 width=%22128%22 height=%22128%22 patternUnits=%22userSpaceOnUse%22%3E%3Cpath d=%22M 128 0 L 0 0 0 128%22 fill=%22none%22 stroke=%22%232e3138%22 stroke-width=%222.5%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=%22540%22 height=%22960%22 fill=%22%231a1c20%22/%3E%3Crect width=%22540%22 height=%22960%22 fill=%22url(%23rageGrid)%22/%3E%3C!-- Red triangle spike at top --%3E%3Cpolygon points=%22182,36 142,116 222,116%22 fill=%22%23eb3b34%22 stroke=%22%23111214%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3C!-- Scattered cyan trail particles --%3E%3Cg fill=%22%232dd4bf%22%3E%3Ccircle cx=%2236%22 cy=%22254%22 r=%222.2%22/%3E%3Ccircle cx=%2284%22 cy=%22304%22 r=%222.2%22/%3E%3Ccircle cx=%2295%22 cy=%22324%22 r=%222.2%22/%3E%3Ccircle cx=%22131%22 cy=%22318%22 r=%222.2%22/%3E%3Ccircle cx=%22152%22 cy=%22262%22 r=%222.2%22/%3E%3Ccircle cx=%22183%22 cy=%22292%22 r=%222.2%22/%3E%3Ccircle cx=%22196%22 cy=%22278%22 r=%222.2%22/%3E%3Ccircle cx=%22225%22 cy=%22248%22 r=%222.2%22/%3E%3Ccircle cx=%22261%22 cy=%22264%22 r=%222.2%22/%3E%3Ccircle cx=%22290%22 cy=%22248%22 r=%222.2%22/%3E%3Ccircle cx=%22292%22 cy=%22270%22 r=%222.2%22/%3E%3Ccircle cx=%22321%22 cy=%22295%22 r=%222.2%22/%3E%3C/g%3E%3C!-- Bright blue square cube in center --%3E%3Crect x=%22288%22 y=%22386%22 width=%2278%22 height=%2278%22 fill=%22%233b76ff%22/%3E%3C!-- Green platform with white top highlight (mid-right) --%3E%3Cg transform=%22translate(494, 370)%22%3E%3Crect width=%22154%22 height=%2278%22 fill=%22%232cc92e%22 stroke=%22%23d4d8de%22 stroke-width=%224.5%22/%3E%3Crect x=%222%22 y=%222%22 width=%22150%22 height=%229%22 fill=%22%23f8fafc%22/%3E%3C/g%3E%3C!-- Green platform with white top highlight (lower-left) --%3E%3Cg transform=%22translate(104, 682)%22%3E%3Crect width=%22154%22 height=%2278%22 fill=%22%232cc92e%22 stroke=%22%23d4d8de%22 stroke-width=%224.5%22/%3E%3Crect x=%222%22 y=%222%22 width=%22150%22 height=%229%22 fill=%22%23f8fafc%22/%3E%3C/g%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>12</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Cube of Rage</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 13: Stocks (Coming Soon)
+           - Angled (-39deg), slightly blurred stock-ticker screenshot + SVG fallback
+           ==================================================================== -->
+      <a href="#stocks" class="game-tile tile-stocks" data-game="Stocks" data-coming-soon="true">
+        <img
+          class="tile-backdrop"
+          src="Screenshot 2026-12-02 180340_2.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22960%22 height=%22620%22 viewBox=%220 0 960 620%22%3E%3Crect width=%22960%22 height=%22620%22 fill=%22%230b0d10%22/%3E%3C!-- Top cropped ticker cards --%3E%3Crect x=%22-120%22 y=%22-120%22 width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Cpolyline points=%22-95,38 -75,34 -55,58 -35,28 -15,44 5,22 25,62 45,32 65,48 85,20%22 fill=%22none%22 stroke=%22%2300e676%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Crect x=%22118%22 y=%22-120%22 width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Cpolyline points=%22132,38 158,42 174,30 198,70 212,56 236,52 258,24 274,36 294,58 312,32 328,48%22 fill=%22none%22 stroke=%22%23ff3b30%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Crect x=%22356%22 y=%22-120%22 width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Cpolyline points=%22372,48 392,48 408,60 424,28 438,54 456,28 474,64 490,42 508,58 524,52 540,68 558,24%22 fill=%22none%22 stroke=%22%2300e676%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Crect x=%22594%22 y=%22-120%22 width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Cpolyline points=%22610,48 628,46 644,26 662,62 680,44 698,68 716,44 734,36 752,66 770,38 786,52 800,32%22 fill=%22none%22 stroke=%22%23ff3b30%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Crect x=%22832%22 y=%22-120%22 width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Cpolyline points=%22848,44 866,24 880,48 896,22 912,56 928,22 946,44%22 fill=%22none%22 stroke=%22%23ff3b30%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C!-- Middle Row: JS15, FLUX16, HW17, AX18 --%3E%3Crect x=%22-120%22 y=%22114%22 width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Cpolyline points=%22-40,280 -20,264 0,290 22,282 44,296 64,262 84,294%22 fill=%22none%22 stroke=%22%23ff3b30%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C!-- JS15 Card --%3E%3Cg transform=%22translate(118, 114)%22%3E%3Crect width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Ctext x=%2216%22 y=%2238%22 fill=%22%23f3f4f6%22 font-family=%22monospace%22 font-weight=%22800%22 font-size=%2224%22%3EJS15%3C/text%3E%3Ctext x=%2216%22 y=%2274%22 fill=%22%2300e676%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2221%22%3E$149.5%3C/text%3E%3Ctext x=%2216%22 y=%22104%22 fill=%22%232997ff%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2220%22%3EOwn:6%3C/text%3E%3Cpolyline points=%2216,164 32,164 46,148 60,168 74,142 88,184 104,136 118,166 134,142 150,154 166,178 180,192 194,160 206,168%22 fill=%22none%22 stroke=%22%2300e676%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C!-- FLUX16 Card --%3E%3Cg transform=%22translate(356, 114)%22%3E%3Crect width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Ctext x=%2216%22 y=%2238%22 fill=%22%23f3f4f6%22 font-family=%22monospace%22 font-weight=%22800%22 font-size=%2224%22%3EFLUX16%3C/text%3E%3Ctext x=%2216%22 y=%2274%22 fill=%22%23ff3b30%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2221%22%3E$95.0%3C/text%3E%3Ctext x=%2216%22 y=%22104%22 fill=%22%232997ff%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2220%22%3EOwn:1%3C/text%3E%3Cpolyline points=%2216,162 32,162 48,176 62,168 76,186 92,152 108,136 122,162 138,140 154,174 170,174 184,154 196,168 206,144%22 fill=%22none%22 stroke=%22%2300e676%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C!-- HW17 Card --%3E%3Cg transform=%22translate(594, 114)%22%3E%3Crect width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Ctext x=%2216%22 y=%2238%22 fill=%22%23f3f4f6%22 font-family=%22monospace%22 font-weight=%22800%22 font-size=%2224%22%3EHW17%3C/text%3E%3Ctext x=%2216%22 y=%2274%22 fill=%22%23ff3b30%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2221%22%3E$85.8%3C/text%3E%3Ctext x=%2216%22 y=%22104%22 fill=%22%232997ff%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2220%22%3EOwn:1%3C/text%3E%3Cpolyline points=%2216,174 34,174 52,182 68,144 84,186 100,156 116,184 134,150 150,136 168,166 184,188 198,176 206,192%22 fill=%22none%22 stroke=%22%23ff3b30%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C!-- AX18 Card --%3E%3Cg transform=%22translate(832, 114)%22%3E%3Crect width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Ctext x=%2216%22 y=%2238%22 fill=%22%23f3f4f6%22 font-family=%22monospace%22 font-weight=%22800%22 font-size=%2224%22%3EAX18%3C/text%3E%3Ctext x=%2216%22 y=%2274%22 fill=%22%2300e676%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2221%22%3E$110.8%3C/text%3E%3Ctext x=%2216%22 y=%22104%22 fill=%22%232997ff%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2220%22%3EOwn:0%3C/text%3E%3Cpolyline points=%2216,162 34,162 50,144 64,184 80,164 98,174 114,136 128,162%22 fill=%22none%22 stroke=%22%2300e676%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C!-- Bottom Row: FLUX25, BY26, JS27, DK28 --%3E%3Crect x=%22-120%22 y=%22348%22 width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Cpolyline points=%22-40,518 -20,486 0,524 22,492 44,522 64,484 84,524%22 fill=%22none%22 stroke=%22%23ff3b30%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C!-- FLUX25 Card --%3E%3Cg transform=%22translate(118, 348)%22%3E%3Crect width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Ctext x=%2216%22 y=%2238%22 fill=%22%23f3f4f6%22 font-family=%22monospace%22 font-weight=%22800%22 font-size=%2224%22%3EFLUX25%3C/text%3E%3Ctext x=%2216%22 y=%2274%22 fill=%22%2300e676%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2221%22%3E$64.0%3C/text%3E%3Ctext x=%2216%22 y=%22104%22 fill=%22%232997ff%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2220%22%3EOwn:1%3C/text%3E%3Cpolyline points=%2216,162 34,162 50,152 66,168 84,142 98,144 114,132 132,162 150,174 166,186 184,154 198,146 206,152%22 fill=%22none%22 stroke=%22%2300e676%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C!-- BY26 Card --%3E%3Cg transform=%22translate(356, 348)%22%3E%3Crect width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Ctext x=%2216%22 y=%2238%22 fill=%22%23f3f4f6%22 font-family=%22monospace%22 font-weight=%22800%22 font-size=%2224%22%3EBY26%3C/text%3E%3Ctext x=%2216%22 y=%2274%22 fill=%22%23ff3b30%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2221%22%3E$105.1%3C/text%3E%3Ctext x=%2216%22 y=%22104%22 fill=%22%232997ff%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2220%22%3EOwn:0%3C/text%3E%3Cpolyline points=%2216,162 34,162 50,132 66,174 82,150 98,186 116,168 134,184 150,132 166,168 182,148 196,174 206,164%22 fill=%22none%22 stroke=%22%2300e676%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C!-- JS27 Card --%3E%3Cg transform=%22translate(594, 348)%22%3E%3Crect width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Ctext x=%2216%22 y=%2238%22 fill=%22%23f3f4f6%22 font-family=%22monospace%22 font-weight=%22800%22 font-size=%2224%22%3EJS27%3C/text%3E%3Ctext x=%2216%22 y=%2274%22 fill=%22%2300e676%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2221%22%3E$141.4%3C/text%3E%3Ctext x=%2216%22 y=%22104%22 fill=%22%232997ff%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2220%22%3EOwn:4%3C/text%3E%3Cpolyline points=%2216,162 34,162 48,188 64,142 80,184 96,144 112,188 130,148 148,162 164,192 180,152 194,182 206,178%22 fill=%22none%22 stroke=%22%23ff3b30%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C!-- DK28 Card --%3E%3Cg transform=%22translate(832, 348)%22%3E%3Crect width=%22220%22 height=%22215%22 rx=%2216%22 fill=%22%2314171c%22 stroke=%22%231e232b%22/%3E%3Ctext x=%2216%22 y=%2238%22 fill=%22%23f3f4f6%22 font-family=%22monospace%22 font-weight=%22800%22 font-size=%2224%22%3EDK28%3C/text%3E%3Ctext x=%2216%22 y=%2274%22 fill=%22%23ff3b30%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2221%22%3E$106.1%3C/text%3E%3Ctext x=%2216%22 y=%22104%22 fill=%22%232997ff%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2220%22%3EOwn:0%3C/text%3E%3Cpolyline points=%2216,166 36,166 56,188 76,162 96,162 116,192 128,176%22 fill=%22none%22 stroke=%22%23ff3b30%22 stroke-width=%224.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>13</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
         </div>
         <div class="tile-title-row">
-          <h2 class="tile-title">Blobed</h2>
+          <h2 class="tile-title">Stocks</h2>
+          <span class="tile-badge">Coming Soon</span>
+        </div>
+      </a>
+
+      <!-- ====================================================================
+           GAME 14: Assembly (Coming Soon)
+           - Angled (-41deg), slightly blurred repeating COMING SOON backdrop
+           ==================================================================== -->
+      <a href="#assembly" class="game-tile tile-assembly" data-game="Assembly" data-coming-soon="true">
+        <img
+          class="tile-backdrop"
+          src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22640%22 viewBox=%220 0 900 640%22%3E%3Crect width=%22900%22 height=%22640%22 fill=%22%2314171c%22/%3E%3Cg fill=%22%23f3f1ea%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2242%22 letter-spacing=%226%22%3E%3Ctext x=%22-40%22 y=%2285%22 fill-opacity=%220.14%22%3ECOMING SOON %E2%80%A2 COMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22-140%22 y=%22165%22 fill-opacity=%220.22%22%3ECOMING SOON %E2%80%A2 COMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22-20%22 y=%22245%22 fill-opacity=%220.16%22%3ECOMING SOON %E2%80%A2 COMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22-110%22 y=%22325%22 fill-opacity=%220.30%22%3ECOMING SOON %E2%80%A2 COMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22-50%22 y=%22405%22 fill-opacity=%220.18%22%3ECOMING SOON %E2%80%A2 COMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22-150%22 y=%22485%22 fill-opacity=%220.24%22%3ECOMING SOON %E2%80%A2 COMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22-30%22 y=%22565%22 fill-opacity=%220.14%22%3ECOMING SOON %E2%80%A2 COMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3Ctext x=%22-120%22 y=%22645%22 fill-opacity=%220.20%22%3ECOMING SOON %E2%80%A2 COMING SOON %E2%80%A2 COMING SOON%3C/text%3E%3C/g%3E%3C/svg%3E"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>14</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <div class="tile-title-row">
+          <h2 class="tile-title">Assembly</h2>
           <span class="tile-badge">Coming Soon</span>
         </div>
       </a>
