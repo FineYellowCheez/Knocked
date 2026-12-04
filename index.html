@@ -329,6 +329,7 @@
     .tile-cube      { --tilt: -42deg; }
     .tile-stocks    { --tilt: -39deg; }
     .tile-assembly  { --tilt: -41deg; }
+    .tile-loading   { --tilt: -40deg; }
 
     /* Subtle coming-soon card treatment */
     .game-tile[data-coming-soon="true"] {
@@ -512,10 +513,10 @@
       <a href="#top" class="brand-mark" id="knockedLogo" aria-label="Knocked">
         <span class="letter letter-k1" aria-hidden="true">K</span><span class="letter letter-n" aria-hidden="true">n</span><span class="bounce-o" aria-hidden="true">o</span><span class="letter letter-c" aria-hidden="true">c</span><span class="letter letter-k2" aria-hidden="true">k</span><span class="letter letter-e" aria-hidden="true">e</span><span class="letter letter-d" aria-hidden="true">d</span>
       </a>
-      <span class="index-tag">Games / 14</span>
+      <span class="index-tag">Games / 15</span>
     </header>
 
-    <!-- Main 14-button directory -->
+    <!-- Main 15-button directory -->
     <main class="games-grid" aria-label="Games Directory">
 
       <!-- ====================================================================
@@ -825,6 +826,27 @@
           <span class="tile-arrow" aria-hidden="true">&#8599;</span>
         </div>
         <h2 class="tile-title">Assembly</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 15: Loading
+           - Links directly to your Loading GitHub Pages site
+           - Angled (-40deg), slightly blurred screenshot + SVG fallback
+           ==================================================================== -->
+      <a href="https://fineyellowcheez.github.io/Loading.../" target="_blank" rel="noopener noreferrer" class="game-tile tile-loading" data-game="Loading">
+        <img
+          class="tile-backdrop"
+          src="Screenshot 2026-12-03 152540.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22960%22 height=%22620%22 viewBox=%220 0 960 620%22%3E%3Crect width=%22960%22 height=%22620%22 fill=%22%23000000%22/%3E%3Ctext x=%22248%22 y=%22192%22 fill=%22%23ffffff%22 font-family=%22monospace%22 font-weight=%22700%22 font-size=%2266%22 letter-spacing=%222%22%3ELoading... 47%25%3C/text%3E%3Crect x=%22-8%22 y=%22342%22 width=%221140%22 height=%22124%22 fill=%22%23000000%22 stroke=%22%23ffffff%22 stroke-width=%2210%22/%3E%3Crect x=%220%22 y=%22352%22 width=%22538%22 height=%22104%22 fill=%22%2300ff33%22/%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>15</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Loading</h2>
       </a>
 
     </main>
