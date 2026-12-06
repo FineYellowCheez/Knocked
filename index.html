@@ -333,6 +333,7 @@
     .tile-nightfall { --tilt: -41deg; }
     .tile-soul      { --tilt: -41deg; }
     .tile-rps       { --tilt: -41deg; }
+    .tile-light     { --tilt: -40deg; }
 
     /* Subtle coming-soon card treatment */
     .game-tile[data-coming-soon="true"] {
@@ -380,6 +381,17 @@
     .game-tile.tile-skilltree:focus-visible .tile-backdrop {
       filter: blur(2.5px) brightness(0.95) contrast(1.1);
       transform: rotate(-36.5deg) scale(1.48);
+    }
+
+    /* Shift Lightcycles screenshot slightly right and down so the cyan and orange turns sit lower-right */
+    .game-tile.tile-light .tile-backdrop {
+      transform: translate(8%, 10%) rotate(-40deg) scale(1.12);
+    }
+
+    .game-tile.tile-light:hover .tile-backdrop,
+    .game-tile.tile-light:focus-visible .tile-backdrop {
+      filter: blur(2.5px) brightness(0.95) contrast(1.1);
+      transform: translate(8%, 10%) rotate(-37.5deg) scale(1.17);
     }
 
     .game-tile:hover .tile-backdrop,
@@ -516,10 +528,10 @@
       <a href="#top" class="brand-mark" id="knockedLogo" aria-label="Knocked">
         <span class="letter letter-k1" aria-hidden="true">K</span><span class="letter letter-n" aria-hidden="true">n</span><span class="bounce-o" aria-hidden="true">o</span><span class="letter letter-c" aria-hidden="true">c</span><span class="letter letter-k2" aria-hidden="true">k</span><span class="letter letter-e" aria-hidden="true">e</span><span class="letter letter-d" aria-hidden="true">d</span>
       </a>
-      <span class="index-tag">Games / 18</span>
+      <span class="index-tag">Games / 19</span>
     </header>
 
-    <!-- Main 18-button directory -->
+    <!-- Main 19-button directory -->
     <main class="games-grid" aria-label="Games Directory">
 
       <!-- ====================================================================
@@ -913,6 +925,27 @@
           <span class="tile-arrow" aria-hidden="true">&#8599;</span>
         </div>
         <h2 class="tile-title">RPS Battle Royal</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 19: Lightcycles
+           - Links directly to your Lightcycles GitHub Pages site
+           - Angled (-40deg), slightly blurred neon grid trails + SVG fallback
+           ==================================================================== -->
+      <a href="https://fineyellowcheez.github.io/Lightcycles/" target="_blank" rel="noopener noreferrer" class="game-tile tile-light" data-game="Lightcycles">
+        <img
+          class="tile-backdrop"
+          src="image_228dca.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22960%22 height=%22580%22 viewBox=%220 0 960 580%22%3E%3Cdefs%3E%3Cpattern id=%22lcGrid%22 width=%22114%22 height=%22114%22 patternUnits=%22userSpaceOnUse%22%3E%3Crect width=%22114%22 height=%22114%22 fill=%22%230b0c12%22/%3E%3Cpath d=%22M 114 0 L 0 0 0 114%22 fill=%22none%22 stroke=%22%231c1f2e%22 stroke-width=%224%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=%22960%22 height=%22580%22 fill=%22url(%23lcGrid)%22/%3E%3C!-- Orange orthogonal lightcycle trail --%3E%3Cpolyline points=%22380,0 518,0 518,114 960,114%22 fill=%22none%22 stroke=%22%23ff9500%22 stroke-width=%2234%22 stroke-linecap=%22square%22 stroke-linejoin=%22miter%22/%3E%3C!-- Cyan orthogonal lightcycle trail --%3E%3Cpolyline points=%220,114 158,114 158,232 960,232%22 fill=%22none%22 stroke=%22%2300e5ff%22 stroke-width=%2234%22 stroke-linecap=%22square%22 stroke-linejoin=%22miter%22/%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>19</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Lightcycles</h2>
       </a>
 
     </main>
