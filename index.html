@@ -256,6 +256,124 @@
       gap: 0.65rem;
     }
 
+    /* Slide-out search entry box to the left of the search icon button */
+    .search-shell {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .search-box-wrap {
+      display: inline-flex;
+      align-items: center;
+      width: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      border-radius: 999px;
+      background: linear-gradient(165deg, rgba(28, 28, 25, 0.94) 0%, rgba(20, 20, 18, 0.97) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid transparent;
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.85);
+      transform: translateX(6px);
+      transition:
+        width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease;
+    }
+
+    .search-shell.is-open .search-box-wrap {
+      width: min(210px, calc(100vw - 14.5rem));
+      opacity: 1;
+      pointer-events: auto;
+      border-color: rgba(243, 241, 234, 0.22);
+      transform: translateX(0);
+    }
+
+    .search-shell.is-open .search-box-wrap:focus-within {
+      border-color: rgba(240, 93, 59, 0.72);
+    }
+
+    .search-input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      padding: 0.34rem 0.45rem 0.34rem 0.78rem;
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.75;
+    }
+
+    .search-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-right: 0.34rem;
+      border-radius: 50%;
+      border: none;
+      background: rgba(243, 241, 234, 0.12);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .search-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover,
+    .search-clear-btn:focus-visible {
+      background: rgba(240, 93, 59, 0.26);
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .search-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem;
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .search-trigger:hover,
+    .search-trigger:focus-visible,
+    .search-shell.is-open .search-trigger {
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .search-trigger:active {
+      transform: scale(0.92);
+    }
+
+    .search-trigger.has-search-query {
+      color: var(--accent-spark);
+    }
+
     .filter-trigger {
       position: relative;
       display: inline-flex;
@@ -826,6 +944,40 @@
         <span class="letter letter-k1" aria-hidden="true">K</span><span class="letter letter-n" aria-hidden="true">n</span><span class="bounce-o" aria-hidden="true">o</span><span class="letter letter-c" aria-hidden="true">c</span><span class="letter letter-k2" aria-hidden="true">k</span><span class="letter letter-e" aria-hidden="true">e</span><span class="letter letter-d" aria-hidden="true">d</span>
       </a>
       <div class="header-controls">
+        <div class="search-shell" id="searchShell">
+          <div class="search-box-wrap" id="searchBoxWrap">
+            <input
+              type="text"
+              class="search-input"
+              id="gameSearchInput"
+              placeholder="Search games..."
+              aria-label="Search games"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              class="search-clear-btn"
+              id="searchClearBtn"
+              aria-label="Clear search"
+              title="Clear search"
+            >&#215;</button>
+          </div>
+          <button
+            type="button"
+            class="search-trigger"
+            id="searchTrigger"
+            aria-label="Search games"
+            aria-expanded="false"
+            aria-controls="searchBoxWrap"
+            title="Search games"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
         <button
           type="button"
           class="filter-trigger"
@@ -1394,6 +1546,13 @@
       const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
       const activeFilters = new Set();
 
+      // Slide-out search box controls
+      const searchShell = document.getElementById('searchShell');
+      const searchTrigger = document.getElementById('searchTrigger');
+      const gameSearchInput = document.getElementById('gameSearchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+      let searchQuery = '';
+
       function updateTagCounts() {
         const allCards = Array.from(document.querySelectorAll('.games-grid .game-tile'));
         filterChips.forEach(function (chip) {
@@ -1413,6 +1572,8 @@
       function applyGameFilters() {
         const orderedCards = Array.from(document.querySelectorAll('.games-grid .game-tile'));
         const totalGames = orderedCards.length;
+        const normalizedQuery = searchQuery.trim().toLowerCase();
+        const hasAnyFilter = activeFilters.size > 0 || normalizedQuery.length > 0;
         let visibleCount = 0;
 
         orderedCards.forEach(function (card) {
@@ -1421,11 +1582,15 @@
             .map(function (t) { return t.trim().toLowerCase(); })
             .filter(Boolean);
 
-          const matchesAll = activeFilters.size === 0 || Array.from(activeFilters).every(function (tag) {
+          const gameTitle = (card.getAttribute('data-game') || card.textContent || '').toLowerCase();
+
+          const matchesTags = activeFilters.size === 0 || Array.from(activeFilters).every(function (tag) {
             return rawTags.includes(tag);
           });
 
-          if (matchesAll) {
+          const matchesQuery = normalizedQuery.length === 0 || gameTitle.includes(normalizedQuery);
+
+          if (matchesTags && matchesQuery) {
             card.classList.remove('is-filtered-out');
             visibleCount += 1;
             const indexLabel = card.querySelector('.tile-meta span:first-child');
@@ -1438,13 +1603,13 @@
         });
 
         if (gamesCounter) {
-          gamesCounter.textContent = activeFilters.size > 0
+          gamesCounter.textContent = hasAnyFilter
             ? 'Games / ' + visibleCount + ' of ' + totalGames
             : 'Games / ' + totalGames;
         }
 
         if (filterMatchSummary) {
-          if (activeFilters.size === 0) {
+          if (!hasAnyFilter) {
             filterMatchSummary.textContent = 'Showing all ' + totalGames + ' games';
           } else if (visibleCount === 1) {
             filterMatchSummary.textContent = 'Showing 1 of ' + totalGames + ' games';
@@ -1463,6 +1628,14 @@
           }
         }
 
+        if (searchTrigger) {
+          searchTrigger.classList.toggle('has-search-query', normalizedQuery.length > 0);
+        }
+
+        if (searchClearBtn) {
+          searchClearBtn.classList.toggle('is-visible', normalizedQuery.length > 0);
+        }
+
         if (filterResetBtn) {
           filterResetBtn.classList.toggle('is-enabled', activeFilters.size > 0);
         }
@@ -1472,12 +1645,79 @@
         }
       }
 
+      if (searchShell && searchTrigger && gameSearchInput) {
+        searchTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const willOpen = !searchShell.classList.contains('is-open');
+          if (willOpen) {
+            searchShell.classList.add('is-open');
+            searchTrigger.setAttribute('aria-expanded', 'true');
+            if (filterPopover && filterPopover.classList.contains('is-open')) {
+              filterPopover.classList.remove('is-open');
+              if (filterTrigger) filterTrigger.setAttribute('aria-expanded', 'false');
+            }
+            window.setTimeout(function () {
+              gameSearchInput.focus();
+            }, 40);
+          } else if (searchQuery.trim().length > 0) {
+            gameSearchInput.focus();
+            gameSearchInput.select();
+          } else {
+            searchShell.classList.remove('is-open');
+            searchTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        searchShell.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+
+        gameSearchInput.addEventListener('input', function () {
+          searchQuery = gameSearchInput.value;
+          applyGameFilters();
+        });
+
+        gameSearchInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            if (searchQuery.length > 0) {
+              searchQuery = '';
+              gameSearchInput.value = '';
+              applyGameFilters();
+            } else {
+              searchShell.classList.remove('is-open');
+              searchTrigger.setAttribute('aria-expanded', 'false');
+              searchTrigger.focus();
+            }
+          }
+        });
+
+        if (searchClearBtn) {
+          searchClearBtn.addEventListener('click', function () {
+            searchQuery = '';
+            gameSearchInput.value = '';
+            applyGameFilters();
+            gameSearchInput.focus();
+          });
+        }
+
+        document.addEventListener('click', function () {
+          if (searchShell.classList.contains('is-open') && searchQuery.trim().length === 0) {
+            searchShell.classList.remove('is-open');
+            searchTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
       if (filterTrigger && filterPopover) {
         filterTrigger.addEventListener('click', function (e) {
           e.stopPropagation();
           const willOpen = !filterPopover.classList.contains('is-open');
           filterPopover.classList.toggle('is-open', willOpen);
           filterTrigger.setAttribute('aria-expanded', String(willOpen));
+          if (willOpen && searchShell && searchShell.classList.contains('is-open') && searchQuery.trim().length === 0) {
+            searchShell.classList.remove('is-open');
+            if (searchTrigger) searchTrigger.setAttribute('aria-expanded', 'false');
+          }
         });
 
         filterPopover.addEventListener('click', function (e) {
