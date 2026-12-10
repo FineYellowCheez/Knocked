@@ -864,7 +864,98 @@
       color: var(--bg-canvas);
     }
 
+    /* Notice icon & tooltip in top-right corner of the Dominos tile */
+    .tile-meta-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tile-notice-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .tile-notice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(240, 93, 59, 0.2);
+      border: 1.5px solid var(--accent-spark);
+      color: var(--accent-spark);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .tile-notice-btn:hover,
+    .tile-notice-btn:focus-visible,
+    .tile-notice-wrap.is-open .tile-notice-btn {
+      background-color: var(--accent-spark);
+      color: #121211;
+      box-shadow: 0 0 0 3px rgba(240, 93, 59, 0.28);
+      outline: none;
+    }
+
+    .tile-notice-tooltip {
+      position: absolute;
+      bottom: calc(100% + 0.55rem);
+      right: 0;
+      width: min(245px, calc(100vw - 4.5rem));
+      padding: 0.7rem 0.82rem;
+      border-radius: 10px;
+      background: linear-gradient(165deg, rgba(28, 28, 25, 0.97) 0%, rgba(18, 18, 16, 0.98) 100%);
+      border: 1px solid rgba(240, 93, 59, 0.52);
+      box-shadow:
+        0 16px 32px -8px rgba(0, 0, 0, 0.92),
+        0 4px 12px -2px rgba(0, 0, 0, 0.7);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      text-align: left;
+      z-index: 25;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(4px) scale(0.97);
+      transform-origin: bottom right;
+      transition:
+        opacity 0.18s ease,
+        transform 0.18s ease,
+        visibility 0.18s ease;
+    }
+
+    .tile-notice-wrap:hover .tile-notice-tooltip,
+    .tile-notice-wrap:focus-within .tile-notice-tooltip,
+    .tile-notice-wrap.is-open .tile-notice-tooltip {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
     /* Bottom row inside each button: unrotated, sharp game title */
+    .tile-footer-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
     .tile-title {
       font-size: clamp(1.65rem, 3vw, 2.2rem);
       font-weight: 700;
@@ -1237,7 +1328,22 @@
           <span>08</span>
           <span class="tile-arrow" aria-hidden="true">&#8599;</span>
         </div>
-        <h2 class="tile-title">Dominos</h2>
+        <div class="tile-footer-row">
+          <h2 class="tile-title">Dominos</h2>
+          <div class="tile-notice-wrap" id="dominosNoticeWrap">
+            <button
+              type="button"
+              class="tile-notice-btn"
+              id="dominosNoticeBtn"
+              aria-label="Dominos availability notice"
+              aria-expanded="false"
+              aria-describedby="dominosNoticeTooltip"
+            >!</button>
+            <div class="tile-notice-tooltip" id="dominosNoticeTooltip" role="tooltip">
+              This game is currently not functioning properly.
+            </div>
+          </div>
+        </div>
       </a>
 
       <!-- ====================================================================
@@ -1781,6 +1887,43 @@
       const tiles = document.querySelectorAll('.game-tile');
       const pill = document.getElementById('noticePill');
       let hideTimer = null;
+
+      // Dominos top-right circular exclamation notice toggle on click/tap
+      const dominosNoticeWrap = document.getElementById('dominosNoticeWrap');
+      const dominosNoticeBtn = document.getElementById('dominosNoticeBtn');
+      const dominosNoticeTooltip = document.getElementById('dominosNoticeTooltip');
+
+      if (dominosNoticeWrap && dominosNoticeBtn) {
+        dominosNoticeBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const willOpen = !dominosNoticeWrap.classList.contains('is-open');
+          dominosNoticeWrap.classList.toggle('is-open', willOpen);
+          dominosNoticeBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        if (dominosNoticeTooltip) {
+          dominosNoticeTooltip.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          if (!dominosNoticeWrap.contains(e.target) && dominosNoticeWrap.classList.contains('is-open')) {
+            dominosNoticeWrap.classList.remove('is-open');
+            dominosNoticeBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && dominosNoticeWrap.classList.contains('is-open')) {
+            dominosNoticeWrap.classList.remove('is-open');
+            dominosNoticeBtn.setAttribute('aria-expanded', 'false');
+            dominosNoticeBtn.focus();
+          }
+        });
+      }
 
       tiles.forEach(function (tile) {
         tile.addEventListener('click', function (e) {
