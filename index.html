@@ -1025,9 +1025,541 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* ==========================================================================
+       6. MONTHLY STATISTICAL WRAP ("(Month) (Year) Statistical")
+       ========================================================================== */
+    .stat-top-banner {
+      position: fixed;
+      top: 0.85rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 55;
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.44rem 0.9rem;
+      border-radius: 999px;
+      background: linear-gradient(165deg, rgba(28, 28, 25, 0.94) 0%, rgba(19, 19, 17, 0.97) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(143, 188, 143, 0.45);
+      box-shadow:
+        0 14px 32px -10px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(243, 241, 234, 0.06);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: calc(100vw - 2rem);
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .stat-top-banner.is-visible {
+      display: inline-flex;
+    }
+
+    .stat-top-banner:hover,
+    .stat-top-banner:focus-visible {
+      transform: translateX(-50%) translateY(-1px);
+      border-color: #9ec99e;
+      box-shadow:
+        0 18px 36px -10px rgba(0, 0, 0, 0.95),
+        0 0 18px -4px rgba(143, 188, 143, 0.32);
+      outline: none;
+    }
+
+    .stat-top-banner:active {
+      transform: translateX(-50%) scale(0.98);
+    }
+
+    .stat-banner-label {
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .stat-banner-timer {
+      padding: 0.16rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(143, 188, 143, 0.15);
+      border: 1px solid rgba(143, 188, 143, 0.34);
+      color: #a3cfa3;
+      font-size: 0.66rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Non-scrollable full-viewport modal overlay */
+    .stat-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2rem);
+      background: rgba(10, 10, 9, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .stat-modal-backdrop.is-open {
+      display: flex;
+      animation: statFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes statFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .stat-modal-card {
+      position: relative;
+      width: min(680px, 100%);
+      height: min(520px, calc(100dvh - 2.5rem));
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(143, 188, 143, 0.14), transparent 52%),
+        radial-gradient(circle at 85% 88%, rgba(240, 93, 59, 0.08), transparent 45%),
+        linear-gradient(165deg, #1d1d1b 0%, #121211 100%);
+      border: 1px solid rgba(243, 241, 234, 0.2);
+      box-shadow:
+        0 32px 64px -16px rgba(0, 0, 0, 0.96),
+        0 0 0 1px rgba(150, 196, 150, 0.08),
+        inset 0 1px 0 rgba(243, 241, 234, 0.12);
+      padding: clamp(1.35rem, 3vw, 2.1rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition:
+        width 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    /* Compact, refined cover card before entering the Statistical review */
+    .stat-modal-card.is-intro {
+      width: min(430px, 100%);
+      height: min(350px, calc(100dvh - 2.5rem));
+      padding: clamp(1.2rem, 2.5vw, 1.65rem);
+      border-color: rgba(158, 201, 158, 0.32);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(158, 201, 158, 0.18), transparent 62%),
+        radial-gradient(circle at 85% 95%, rgba(240, 93, 59, 0.09), transparent 50%),
+        linear-gradient(165deg, #1f1f1c 0%, #121211 100%);
+      box-shadow:
+        0 28px 60px -14px rgba(0, 0, 0, 0.95),
+        0 0 36px -12px rgba(150, 196, 150, 0.22),
+        inset 0 1px 0 rgba(243, 241, 234, 0.15);
+    }
+
+    .stat-modal-card.is-intro .stat-modal-footer {
+      display: none;
+    }
+
+    .stat-modal-card.is-intro .stat-stage {
+      padding: 0.2rem 0.35rem 0.5rem;
+    }
+
+    .stat-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .stat-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9ec99e;
+    }
+
+    .stat-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(243, 241, 234, 0.06);
+      border: 1px solid rgba(243, 241, 234, 0.14);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .stat-close-btn:hover,
+    .stat-close-btn:focus-visible {
+      background: rgba(243, 241, 234, 0.14);
+      border-color: rgba(243, 241, 234, 0.34);
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .stat-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0.6rem 0;
+      overflow: hidden;
+    }
+
+    .stat-intro-title {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      color: var(--ink-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .stat-intro-sub {
+      max-width: 34ch;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin-bottom: 1.35rem;
+    }
+
+    .stat-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.74rem 1.32rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #a3cfa3 0%, #89ba89 100%);
+      border: 1px solid #bce0bc;
+      color: #101210;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow:
+        0 10px 24px -6px rgba(150, 196, 150, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .stat-cta-btn:hover,
+    .stat-cta-btn:focus-visible {
+      background: linear-gradient(180deg, #b2dbb2 0%, #96c796 100%);
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 30px -6px rgba(150, 196, 150, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      outline: none;
+    }
+
+    .stat-cta-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Slide Header & Buildup Animation */
+    .stat-slide-tag {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(150, 196, 150, 0.14);
+      border: 1px solid rgba(150, 196, 150, 0.34);
+      color: #9ec99e;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-buildup-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      width: 100%;
+    }
+
+    .stat-buildup-caption {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .stat-buildup-roller {
+      font-size: clamp(1.85rem, 4.4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      min-height: 3.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.82;
+    }
+
+    .stat-buildup-track {
+      width: min(280px, 78%);
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(243, 241, 234, 0.1);
+      overflow: hidden;
+    }
+
+    .stat-buildup-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7ea87e 0%, #a5d1a5 100%);
+      animation: statBuildupBar 3s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes statBuildupBar {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .stat-reveal-game {
+      font-size: clamp(2.2rem, 5.2vw, 3.45rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      color: var(--ink-primary);
+      margin-bottom: 0.55rem;
+      animation: statPopReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes statPopReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .stat-reveal-detail {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #a3cfa3;
+      margin-bottom: 0.45rem;
+    }
+
+    .stat-reveal-note {
+      max-width: 42ch;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* Frequency Bar Graph (Light muted sage green bars, non-bright) */
+    .stat-chart-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 0.25rem;
+      overflow: hidden;
+    }
+
+    .stat-chart-heading {
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-chart-title {
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .stat-chart-sub {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+    }
+
+    .stat-bars-grid {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(21, minmax(0, 1fr));
+      align-items: end;
+      gap: clamp(3px, 0.65vw, 6px);
+      padding: 0.65rem 0.2rem 0.2rem;
+      border-bottom: 1px solid rgba(243, 241, 234, 0.16);
+    }
+
+    .stat-bar-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .stat-bar-val {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+      line-height: 1;
+    }
+
+    .stat-bar-rect {
+      width: 100%;
+      min-height: 3px;
+      border-radius: 4px 4px 1px 1px;
+      background: linear-gradient(180deg, #9ec49e 0%, #7fa87f 100%);
+      border: 1px solid rgba(182, 214, 182, 0.35);
+      border-bottom: none;
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+    }
+
+    .stat-bar-col:hover .stat-bar-rect {
+      background: #b1d4b1;
+    }
+
+    .stat-bar-labels {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(21, minmax(0, 1fr));
+      gap: clamp(3px, 0.65vw, 6px);
+      padding: 0.35rem 0.2rem 0;
+      height: 76px;
+      flex-shrink: 0;
+    }
+
+    .stat-bar-name {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--ink-muted);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      justify-self: center;
+      align-self: start;
+      max-height: 72px;
+      line-height: 1;
+    }
+
+    /* Bottom step dots & navigation controls */
+    .stat-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(243, 241, 234, 0.1);
+      flex-shrink: 0;
+    }
+
+    .stat-step-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .stat-step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(243, 241, 234, 0.2);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .stat-step-dot.is-active {
+      width: 20px;
+      background: #96c496;
+    }
+
+    .stat-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stat-nav-btn {
+      padding: 0.44rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(243, 241, 234, 0.06);
+      border: 1px solid rgba(243, 241, 234, 0.16);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .stat-nav-btn:hover:not(:disabled),
+    .stat-nav-btn:focus-visible:not(:disabled) {
+      background: rgba(243, 241, 234, 0.14);
+      border-color: rgba(243, 241, 234, 0.36);
+      outline: none;
+    }
+
+    .stat-nav-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .stat-nav-btn.is-primary {
+      background: rgba(150, 196, 150, 0.18);
+      border-color: rgba(150, 196, 150, 0.48);
+      color: #b5ddb5;
+    }
+
+    .stat-nav-btn.is-primary:hover:not(:disabled),
+    .stat-nav-btn.is-primary:focus-visible:not(:disabled) {
+      background: rgba(150, 196, 150, 0.28);
+      border-color: #9ec99e;
+    }
   </style>
 </head>
 <body>
+  <!-- Top-center persistent banner button with countdown until midnight -->
+  <button
+    type="button"
+    class="stat-top-banner"
+    id="statTopBanner"
+    aria-label="Review my Statistical"
+  >
+    <span class="stat-banner-label">Review my Statistical &#8594;</span>
+    <span class="stat-banner-timer" id="statBannerTimer">00:00:00 left</span>
+  </button>
+
   <div class="page-shell">
 
     <!-- Top-left corner brand logo with jumping/bouncing "o" -->
@@ -1639,8 +2171,93 @@
   <!-- Subtle status pill if a link is still set to "#" -->
   <div class="notice-pill" id="noticePill" role="status" aria-live="polite"></div>
 
+  <!-- Non-scrollable "(Month) (Year) Statistical" Modal Popup -->
+  <div
+    class="stat-modal-backdrop"
+    id="statModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="statModalTitle"
+  >
+    <div class="stat-modal-card" id="statModalCard">
+      <div class="stat-modal-top">
+        <span class="stat-eyebrow" id="statEyebrow">Monthly Recap</span>
+        <button
+          type="button"
+          class="stat-close-btn"
+          id="statCloseBtn"
+          aria-label="Close Statistical popup"
+          title="Close"
+        >&#215;</button>
+      </div>
+
+      <div class="stat-stage" id="statStage"></div>
+
+      <div class="stat-modal-footer" id="statModalFooter">
+        <div class="stat-step-dots" id="statStepDots" aria-hidden="true">
+          <span class="stat-step-dot is-active" data-step-dot="0"></span>
+          <span class="stat-step-dot" data-step-dot="1"></span>
+          <span class="stat-step-dot" data-step-dot="2"></span>
+          <span class="stat-step-dot" data-step-dot="3"></span>
+        </div>
+        <div class="stat-nav-group" id="statNavGroup">
+          <button type="button" class="stat-nav-btn" id="statPrevBtn">Back</button>
+          <button type="button" class="stat-nav-btn is-primary" id="statNextBtn">Next &#8594;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
+      // =====================================================================
+      // MONTHLY STATISTICAL TRACKING ("(Month) (Year) Statistical")
+      // =====================================================================
+      const FORCE_STATISTICAL_TEST_MODE = false;
+      const STORAGE_PREFIX = 'knocked_statistical_v1_';
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+
+      // Capture canonical list of all games on the site before shuffling
+      const canonicalGameNames = Array.from(document.querySelectorAll('.games-grid .game-tile'))
+        .map(function (tile) { return tile.getAttribute('data-game') || ''; })
+        .filter(Boolean);
+
+      function getMonthKey(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        return STORAGE_PREFIX + y + '_' + m;
+      }
+
+      function readMonthCounts(dateObj) {
+        try {
+          const raw = localStorage.getItem(getMonthKey(dateObj));
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function recordGameVisit(gameName) {
+        if (!gameName) return;
+        const now = new Date();
+        const counts = readMonthCounts(now);
+        counts[gameName] = (Number(counts[gameName]) || 0) + 1;
+        try {
+          localStorage.setItem(getMonthKey(now), JSON.stringify(counts));
+        } catch (err) {
+          // Ignore storage quota/privacy errors
+        }
+      }
+
+      function isLastDayOfMonth(dateObj) {
+        const tomorrow = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + 1);
+        return tomorrow.getDate() === 1;
+      }
+
       // Shuffle all game cards into a random order on every visit/refresh
       const grid = document.querySelector('.games-grid');
       if (grid) {
@@ -1950,10 +2567,15 @@
       tiles.forEach(function (tile) {
         tile.addEventListener('click', function (e) {
           const href = tile.getAttribute('href');
+          const gameName = tile.getAttribute('data-game') || 'Game';
+          const isComingSoon = tile.getAttribute('data-coming-soon') === 'true';
+
+          if (!isComingSoon && href && !href.startsWith('#')) {
+            recordGameVisit(gameName);
+          }
+
           if (!href || href.startsWith('#')) {
             e.preventDefault();
-            const gameName = tile.getAttribute('data-game') || 'Game';
-            const isComingSoon = tile.getAttribute('data-coming-soon') === 'true';
             pill.textContent = isComingSoon
               ? gameName + ' — coming soon'
               : gameName + ' — link not set yet (' + href + ')';
@@ -1965,6 +2587,331 @@
           }
         });
       });
+
+      // =====================================================================
+      // STATISTICAL POPUP UI, 3-SECOND BUILDUP, AND MIDNIGHT COUNTDOWN BANNER
+      // =====================================================================
+      const statTopBanner = document.getElementById('statTopBanner');
+      const statBannerTimer = document.getElementById('statBannerTimer');
+      const statModalBackdrop = document.getElementById('statModalBackdrop');
+      const statModalCard = document.getElementById('statModalCard');
+      const statEyebrow = document.getElementById('statEyebrow');
+      const statStage = document.getElementById('statStage');
+      const statCloseBtn = document.getElementById('statCloseBtn');
+      const statPrevBtn = document.getElementById('statPrevBtn');
+      const statNextBtn = document.getElementById('statNextBtn');
+      const statStepDots = Array.from(document.querySelectorAll('.stat-step-dot'));
+
+      let currentStep = 0;
+      let buildupTimerId = null;
+      let rollerIntervalId = null;
+      let cachedRarePick = null;
+
+      function clearBuildupTimers() {
+        if (buildupTimerId !== null) {
+          clearTimeout(buildupTimerId);
+          buildupTimerId = null;
+        }
+        if (rollerIntervalId !== null) {
+          clearInterval(rollerIntervalId);
+          rollerIntervalId = null;
+        }
+      }
+
+      function getStatisticalSnapshot() {
+        const now = new Date();
+        const monthTitle = MONTH_NAMES[now.getMonth()] + ' ' + now.getFullYear() + ' Statistical';
+        const counts = readMonthCounts(now);
+
+        const entries = canonicalGameNames.map(function (name) {
+          return {
+            name: name,
+            count: Number(counts[name]) || 0
+          };
+        });
+
+        const totalClicks = entries.reduce(function (sum, item) {
+          return sum + item.count;
+        }, 0);
+
+        // Most visited game
+        let mostVisited = null;
+        if (totalClicks > 0) {
+          const sortedDesc = entries.slice().sort(function (a, b) {
+            return b.count - a.count;
+          });
+          mostVisited = sortedDesc[0];
+        }
+
+        // Rare chance: random unvisited game if any exist, otherwise least-visited game
+        if (!cachedRarePick) {
+          const unvisited = entries.filter(function (item) { return item.count === 0; });
+          if (unvisited.length > 0) {
+            const pick = unvisited[Math.floor(Math.random() * unvisited.length)];
+            cachedRarePick = {
+              name: pick.name,
+              count: 0,
+              reason: 'Never entered this month — a hidden gem waiting on the shelf.'
+            };
+          } else {
+            const sortedAsc = entries.slice().sort(function (a, b) {
+              return a.count - b.count;
+            });
+            const minCount = sortedAsc[0].count;
+            const leastTied = sortedAsc.filter(function (item) { return item.count === minCount; });
+            const pick = leastTied[Math.floor(Math.random() * leastTied.length)];
+            cachedRarePick = {
+              name: pick.name,
+              count: pick.count,
+              reason: 'Your least visited game this month (' + pick.count + (pick.count === 1 ? ' visit).' : ' visits).')
+            };
+          }
+        }
+
+        return {
+          monthTitle: monthTitle,
+          entries: entries,
+          totalClicks: totalClicks,
+          mostVisited: mostVisited,
+          rareChance: cachedRarePick
+        };
+      }
+
+      function updateStepChrome() {
+        if (statModalCard) {
+          statModalCard.classList.toggle('is-intro', currentStep === 0);
+        }
+
+        statStepDots.forEach(function (dot, idx) {
+          dot.classList.toggle('is-active', idx === currentStep);
+        });
+
+        if (statPrevBtn) {
+          statPrevBtn.disabled = currentStep === 0;
+          statPrevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+        }
+
+        if (statNextBtn) {
+          if (currentStep === 0) {
+            statNextBtn.style.display = 'none';
+          } else {
+            statNextBtn.style.display = 'inline-flex';
+            statNextBtn.innerHTML = currentStep === 3 ? 'Done' : 'Next &#8594;';
+          }
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderStatStep(stepIndex) {
+        clearBuildupTimers();
+        currentStep = stepIndex;
+        updateStepChrome();
+
+        const snap = getStatisticalSnapshot();
+        if (statEyebrow) {
+          statEyebrow.textContent = snap.monthTitle;
+        }
+
+        if (!statStage) return;
+
+        // STEP 0: Intro cover — requires pressing "Review my Statistical →"
+        if (stepIndex === 0) {
+          statStage.innerHTML =
+            '<span class="stat-slide-tag">End of Month Recap</span>' +
+            '<h2 class="stat-intro-title" id="statModalTitle">' + escapeHtml(snap.monthTitle) + '</h2>' +
+            '<p class="stat-intro-sub">Your browser remembered every build you jumped into this month. Ready to see your highlights?</p>' +
+            '<button type="button" class="stat-cta-btn" id="statStartReviewBtn">Review my Statistical &#8594;</button>';
+
+          const startBtn = document.getElementById('statStartReviewBtn');
+          if (startBtn) {
+            startBtn.addEventListener('click', function () {
+              renderStatStep(1);
+            });
+          }
+          return;
+        }
+
+        // STEP 1: Most Visited (with a ~3-second buildup animation)
+        if (stepIndex === 1) {
+          statStage.innerHTML =
+            '<span class="stat-slide-tag">01 / Most Visited</span>' +
+            '<div class="stat-buildup-box" id="statBuildupBox">' +
+              '<div class="stat-buildup-caption">Tallying your top obsession...</div>' +
+              '<div class="stat-buildup-roller" id="statBuildupRoller">' + escapeHtml(canonicalGameNames[0] || '...') + '</div>' +
+              '<div class="stat-buildup-track"><div class="stat-buildup-fill"></div></div>' +
+            '</div>';
+
+          const rollerEl = document.getElementById('statBuildupRoller');
+          let tick = 0;
+          rollerIntervalId = setInterval(function () {
+            tick += 1;
+            if (rollerEl && canonicalGameNames.length > 0) {
+              const name = canonicalGameNames[tick % canonicalGameNames.length];
+              rollerEl.textContent = name;
+            }
+          }, 110);
+
+          buildupTimerId = setTimeout(function () {
+            clearBuildupTimers();
+            if (!statStage || currentStep !== 1) return;
+
+            if (snap.mostVisited) {
+              const countLabel = snap.mostVisited.count === 1
+                ? 'Entered 1 time this month'
+                : 'Entered ' + snap.mostVisited.count + ' times this month';
+              statStage.innerHTML =
+                '<span class="stat-slide-tag">01 / Most Visited</span>' +
+                '<div class="stat-reveal-game">' + escapeHtml(snap.mostVisited.name) + '</div>' +
+                '<div class="stat-reveal-detail">' + escapeHtml(countLabel) + '</div>' +
+                '<div class="stat-reveal-note">Nothing else on Knocked pulled you back quite as often.</div>';
+            } else {
+              statStage.innerHTML =
+                '<span class="stat-slide-tag">01 / Most Visited</span>' +
+                '<div class="stat-reveal-game">No Visits Yet</div>' +
+                '<div class="stat-reveal-detail">0 games entered so far</div>' +
+                '<div class="stat-reveal-note">Click any game tile on the board and your plays will be tracked right here.</div>';
+            }
+          }, 3000);
+          return;
+        }
+
+        // STEP 2: Rare Chance (least visited or random unvisited game)
+        if (stepIndex === 2) {
+          const rare = snap.rareChance;
+          statStage.innerHTML =
+            '<span class="stat-slide-tag">02 / Rare Chance</span>' +
+            '<div class="stat-reveal-game">' + escapeHtml(rare.name) + '</div>' +
+            '<div class="stat-reveal-detail">' + (rare.count === 0 ? '0 visits this month' : rare.count + (rare.count === 1 ? ' visit this month' : ' visits this month')) + '</div>' +
+            '<div class="stat-reveal-note">' + escapeHtml(rare.reason) + '</div>';
+          return;
+        }
+
+        // STEP 3: Frequency bar graph of all games on the site (light muted green bars)
+        if (stepIndex === 3) {
+          const maxCount = snap.entries.reduce(function (max, item) {
+            return item.count > max ? item.count : max;
+          }, 0);
+
+          const barsHtml = snap.entries.map(function (item) {
+            const pct = maxCount > 0 ? Math.max(4, Math.round((item.count / maxCount) * 100)) : 4;
+            return (
+              '<div class="stat-bar-col" title="' + escapeHtml(item.name) + ': ' + item.count + '">' +
+                '<span class="stat-bar-val">' + item.count + '</span>' +
+                '<div class="stat-bar-rect" style="height:' + pct + '%;"></div>' +
+              '</div>'
+            );
+          }).join('');
+
+          const labelsHtml = snap.entries.map(function (item) {
+            return '<span class="stat-bar-name" title="' + escapeHtml(item.name) + '">' + escapeHtml(item.name) + '</span>';
+          }).join('');
+
+          statStage.innerHTML =
+            '<div class="stat-chart-wrap">' +
+              '<div class="stat-chart-heading">' +
+                '<span class="stat-slide-tag">03 / Frequency</span>' +
+                '<div class="stat-chart-title">All ' + snap.entries.length + ' Games Played</div>' +
+                '<div class="stat-chart-sub">Total entries this month: ' + snap.totalClicks + '</div>' +
+              '</div>' +
+              '<div class="stat-bars-grid">' + barsHtml + '</div>' +
+              '<div class="stat-bar-labels">' + labelsHtml + '</div>' +
+            '</div>';
+        }
+      }
+
+      function openStatisticalModal() {
+        if (!statModalBackdrop) return;
+        cachedRarePick = null;
+        statModalBackdrop.classList.add('is-open');
+        renderStatStep(0);
+      }
+
+      function closeStatisticalModal() {
+        if (!statModalBackdrop) return;
+        clearBuildupTimers();
+        statModalBackdrop.classList.remove('is-open');
+      }
+
+      // Prevent scrolling on the popup overlay via wheel or touchmove
+      if (statModalBackdrop) {
+        statModalBackdrop.addEventListener('wheel', function (e) {
+          e.preventDefault();
+        }, { passive: false });
+
+        statModalBackdrop.addEventListener('touchmove', function (e) {
+          e.preventDefault();
+        }, { passive: false });
+      }
+
+      if (statCloseBtn) {
+        statCloseBtn.addEventListener('click', closeStatisticalModal);
+      }
+
+      if (statTopBanner) {
+        statTopBanner.addEventListener('click', openStatisticalModal);
+      }
+
+      if (statPrevBtn) {
+        statPrevBtn.addEventListener('click', function () {
+          if (currentStep > 0) {
+            renderStatStep(currentStep - 1);
+          }
+        });
+      }
+
+      if (statNextBtn) {
+        statNextBtn.addEventListener('click', function () {
+          if (currentStep < 3) {
+            renderStatStep(currentStep + 1);
+          } else {
+            closeStatisticalModal();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && statModalBackdrop && statModalBackdrop.classList.contains('is-open')) {
+          closeStatisticalModal();
+        }
+      });
+
+      function updateMidnightBannerCountdown() {
+        const now = new Date();
+        const active = FORCE_STATISTICAL_TEST_MODE || isLastDayOfMonth(now);
+
+        if (!statTopBanner) return;
+        if (!active) {
+          statTopBanner.classList.remove('is-visible');
+          return;
+        }
+
+        statTopBanner.classList.add('is-visible');
+
+        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+        const diffMs = Math.max(0, midnight.getTime() - now.getTime());
+        const totalSecs = Math.floor(diffMs / 1000);
+        const hrs = String(Math.floor(totalSecs / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((totalSecs % 3600) / 60)).padStart(2, '0');
+        const secs = String(totalSecs % 60).padStart(2, '0');
+
+        if (statBannerTimer) {
+          statBannerTimer.textContent = hrs + ':' + mins + ':' + secs + ' left';
+        }
+      }
+
+      // Activate Statistical automatically on load (always active while FORCE_STATISTICAL_TEST_MODE = true)
+      if (FORCE_STATISTICAL_TEST_MODE || isLastDayOfMonth(new Date())) {
+        updateMidnightBannerCountdown();
+        setInterval(updateMidnightBannerCountdown, 1000);
+        openStatisticalModal();
+      }
     })();
   </script>
 </body>
