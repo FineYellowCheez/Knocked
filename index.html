@@ -750,6 +750,7 @@
     .tile-light     { --tilt: -40deg; }
     .tile-huequeue  { --tilt: -39deg; }
     .tile-keyboard  { --tilt: -41deg; }
+    .tile-sandbox   { --tilt: -40deg; }
 
     /* Subtle coming-soon card treatment */
     .game-tile[data-coming-soon="true"] {
@@ -1412,7 +1413,7 @@
       min-height: 0;
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(21, minmax(0, 1fr));
+      grid-template-columns: repeat(22, minmax(0, 1fr));
       align-items: end;
       gap: clamp(3px, 0.65vw, 6px);
       padding: 0.65rem 0.2rem 0.2rem;
@@ -1453,7 +1454,7 @@
     .stat-bar-labels {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(21, minmax(0, 1fr));
+      grid-template-columns: repeat(22, minmax(0, 1fr));
       gap: clamp(3px, 0.65vw, 6px);
       padding: 0.35rem 0.2rem 0;
       height: 76px;
@@ -1617,13 +1618,13 @@
           </svg>
           <span class="filter-count-dot" id="filterCountDot" aria-hidden="true">0</span>
         </button>
-        <span class="index-tag" id="gamesCounter">Games / 21</span>
+        <span class="index-tag" id="gamesCounter">Games / 22</span>
 
         <div class="filter-popover" id="filterPopover" role="region" aria-label="Game filters">
           <div class="filter-popover-header">
             <div class="filter-header-meta">
               <span class="filter-header-title">Filter Builds</span>
-              <span class="filter-match-summary" id="filterMatchSummary">Showing all 21 games</span>
+              <span class="filter-match-summary" id="filterMatchSummary">Showing all 22 games</span>
             </div>
             <button type="button" class="filter-reset-btn" id="filterResetBtn">Clear</button>
           </div>
@@ -1640,7 +1641,28 @@
                 <svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 6.5 5 9 9.5 3.5"></polyline></svg>
               </span>
               <span>Short</span>
-              <span class="chip-count" data-tag-count="short">9</span>
+              <span class="chip-count" data-tag-count="short">10</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="progressive" aria-pressed="false">
+              <span class="chip-indicator" aria-hidden="true">
+                <svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 6.5 5 9 9.5 3.5"></polyline></svg>
+              </span>
+              <span>Progressive</span>
+              <span class="chip-count" data-tag-count="progressive">5</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="puzzle" aria-pressed="false">
+              <span class="chip-indicator" aria-hidden="true">
+                <svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 6.5 5 9 9.5 3.5"></polyline></svg>
+              </span>
+              <span>Puzzle</span>
+              <span class="chip-count" data-tag-count="puzzle">8</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="arcade" aria-pressed="false">
+              <span class="chip-indicator" aria-hidden="true">
+                <svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 6.5 5 9 9.5 3.5"></polyline></svg>
+              </span>
+              <span>Arcade</span>
+              <span class="chip-count" data-tag-count="arcade">7</span>
             </button>
             <button type="button" class="filter-chip" data-filter="progressive" aria-pressed="false">
               <span class="chip-indicator" aria-hidden="true">
@@ -2154,6 +2176,27 @@
           <span class="tile-arrow" aria-hidden="true">&#8599;</span>
         </div>
         <h2 class="tile-title">Keyboard Chaos</h2>
+      </a>
+
+      <!-- ====================================================================
+           GAME 22: Simulation Sandbox
+           - Links directly to your Simulation Sandbox GitHub Pages site
+           - Angled (-40deg), slightly blurred warped gravity grid screenshot + SVG fallback
+           ==================================================================== -->
+      <a href="https://fineyellowcheez.github.io/Simulation-Sandbox/" target="_blank" rel="noopener noreferrer" class="game-tile tile-sandbox" data-game="Simulation Sandbox" data-tags="short arcade">
+        <img
+          class="tile-backdrop"
+          src="image_012d63.png"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22760%22 height=%22600%22 viewBox=%220 0 760 600%22%3E%3Cdefs%3E%3CradialGradient id=%22spaceBg%22 cx=%2258%25%22 cy=%2238%25%22 r=%2268%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%236e3a1c%22/%3E%3Cstop offset=%2255%25%22 stop-color=%22%23361e14%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23141114%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22sunOrb%22 cx=%2248%25%22 cy=%2246%25%22 r=%2252%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23fff7e6%22/%3E%3Cstop offset=%2238%25%22 stop-color=%22%23ffb84d%22/%3E%3Cstop offset=%2282%25%22 stop-color=%22%23ff7a14%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23e65c00%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22purpleOrb%22 cx=%2246%25%22 cy=%2244%25%22 r=%2252%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23c89ef5%22/%3E%3Cstop offset=%2265%25%22 stop-color=%22%239a6cd4%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%235c3e8a%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%22760%22 height=%22600%22 fill=%22url(%23spaceBg)%22/%3E%3C!-- Warped spacetime grid lines --%3E%3Cg fill=%22none%22 stroke=%22%23d9945b%22 stroke-opacity=%220.78%22 stroke-width=%224%22%3E%3C!-- Horizontal warped lines --%3E%3Cpath d=%22M0,18 Q390,34 760,44%22/%3E%3Cpath d=%22M0,62 Q390,82 760,96%22/%3E%3Cpath d=%22M0,118 Q390,148 760,170%22/%3E%3Cpath d=%22M0,186 Q390,232 760,260%22/%3E%3Cpath d=%22M0,266 Q390,336 760,362%22/%3E%3Cpath d=%22M0,362 Q370,458 760,468%22/%3E%3Cpath d=%22M0,478 Q340,564 760,554%22/%3E%3Cpath d=%22M120,600 Q410,596 760,592%22/%3E%3C!-- Vertical warped lines --%3E%3Cpath d=%22M74,0 Q86,310 100,600%22/%3E%3Cpath d=%22M174,0 Q204,315 244,600%22/%3E%3Cpath d=%22M276,0 Q332,320 404,600%22/%3E%3Cpath d=%22M382,0 Q462,310 568,600%22/%3E%3Cpath d=%22M492,0 Q584,270 714,520%22/%3E%3Cpath d=%22M604,0 Q684,180 760,340%22/%3E%3Cpath d=%22M712,0 Q736,75 760,142%22/%3E%3C/g%3E%3C!-- Large glowing orange celestial sphere --%3E%3Ccircle cx=%22452%22 cy=%22176%22 r=%22138%22 fill=%22url(%23sunOrb)%22/%3E%3C!-- Smaller purple planet at bottom-left --%3E%3Ccircle cx=%22182%22 cy=%22536%22 r=%2260%22 fill=%22url(%23purpleOrb)%22/%3E%3C/svg%3E';"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="tile-scrim" aria-hidden="true"></div>
+        <div class="tile-meta">
+          <span>22</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="tile-title">Simulation Sandbox</h2>
       </a>
 
       <div class="empty-filter-state" id="emptyFilterState" role="status">
